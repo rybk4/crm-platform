@@ -11,7 +11,7 @@ export type { ClientCardProps } from './ClientCard.types'
 export function ClientCard({ client, onOpen, onDelete }: ClientCardProps) {
   const { locale, t } = useLocale()
   const badge = clientBadge(client)
-  const services = clientServiceChips(client)
+  const services = clientServiceChips(client, 2)
   const visits = recentVisitsByDate(client)
 
   return (

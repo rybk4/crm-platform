@@ -1,0 +1,52 @@
+.donut-chart {
+  position: relative;
+  width: min(100%, 350px);
+  aspect-ratio: 1;
+  margin: auto;
+}
+.donut-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.donut-chart__base {
+  stroke: var(--app-background);
+}
+.donut-chart__arc {
+  stroke: var(--app-muted);
+}
+.donut-chart__arc[data-tone='primary'] {
+  stroke: var(--app-primary);
+}
+.donut-chart__arc[data-tone='success'] {
+  stroke: var(--app-success);
+}
+.donut-chart__arc[data-tone='danger'] {
+  stroke: var(--app-danger);
+}
+.donut-chart__arc[data-tone='warning'] {
+  stroke: var(--app-warning);
+}
+.donut-chart__arc[data-tone='info'] {
+  stroke: var(--app-info);
+}
+.donut-chart__center {
+  position: absolute;
+  inset: 25%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--app-info);
+  text-align: center;
+}
+.donut-chart__center strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.2;
+  font-weight: 400;
+}
+.donut-chart__center span {
+  font-size: 14px;
+}

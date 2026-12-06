@@ -1,0 +1,35 @@
+.client-create-fields .client-form__section {
+  gap: 8px;
+}
+.client-create-fields .client-form__section h2 {
+  margin-bottom: 8px;
+}
+.client-create-fields__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.client-create-fields__gender {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.client-create-fields__gender .MuiFormControlLabel-root {
+  margin-right: 0;
+  margin-left: -4px;
+}
+.client-create-fields__gender .MuiFormControlLabel-label {
+  font-size: 14px;
+}
+.client-create-fields__extra {
+  color: var(--app-muted);
+  font-size: 14px;
+}
+.client-create-fields__extra summary {
+  cursor: pointer;
+  padding-block: 4px;
+}
+.client-create-fields__extra[open] {
+  display: grid;
+  gap: 8px;
+}

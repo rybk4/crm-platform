@@ -2,7 +2,7 @@ import { useLocale } from '@/lib/i18n/LocaleContext'
 import { Button } from '@/ui/Button'
 import { Dialog } from '@/ui/Dialog'
 
-import { ClientFormFields } from './ClientFormFields'
+import { ClientCreateFields } from './ClientCreateFields'
 import type { ClientDialogProps } from './ClientDialog.types'
 export type { ClientDialogProps } from './ClientDialog.types'
 
@@ -25,7 +25,7 @@ export function ClientDialog({ dialog, saving }: ClientDialogProps) {
         </>
       }
     >
-      <ClientFormFields
+      <ClientCreateFields
         idPrefix="client-create"
         form={dialog.form}
         errors={dialog.errors}

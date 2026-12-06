@@ -1,10 +1,14 @@
 export const clients = {
+  clientGenderMaleShort: 'Male',
+  clientGenderFemaleShort: 'Female',
+  clientExtraFields: 'Height, weight and discount',
+  clientEditTitle: 'Edit client',
   clientsTitle: 'Clients',
   clientsEmptyTitle: 'The client database is empty',
   clientsEmptyDescription:
     'Add your first client — visit history and totals will be collected automatically.',
   clientsSearch: 'Find a client',
-  clientsSearchPlaceholder: 'Name, phone, or note',
+  clientsSearchPlaceholder: 'Search clients',
   clientsPages: 'Client list pages',
   clientsCount: 'Clients: {count}',
   clientsCountOne: '1 client',

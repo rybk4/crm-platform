@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 from decimal import Decimal
 import json
 from urllib import error as urlerror
@@ -8,6 +8,7 @@ from django.conf import settings
 from django.db.models import Count, Sum
 from django.db.models.functions import TruncDate
 from django.utils import timezone
+from django.utils.dateparse import parse_date
 from rest_framework import decorators, response, status, viewsets
 from rest_framework.views import APIView
 
@@ -171,12 +172,28 @@ class AnalyticsSummaryView(APIView):
             period = int(request.query_params.get("period", 30))
         except ValueError:
             period = 30
-        period = period if period in {7, 30, 90} else 30
-        end = timezone.now()
+        period = period if period in {1, 7, 30, 90, 365} else 30
+        try:
+            selected_date = parse_date(request.query_params.get("date", ""))
+        except ValueError:
+            return response.Response({"date": ["Invalid date."]}, status=400)
+        end = (
+            timezone.make_aware(datetime.combine(selected_date + timedelta(days=1), time.min))
+            if selected_date else timezone.now()
+        )
         start = end - timedelta(days=period)
         previous_start = start - timedelta(days=period)
         current = Appointment.objects.filter(organization=request.user.organization, starts_at__gte=start, starts_at__lt=end)
         previous = Appointment.objects.filter(organization=request.user.organization, starts_at__gte=previous_start, starts_at__lt=start)
+        specialist = request.query_params.get("specialist")
+        if specialist:
+            from uuid import UUID
+            try:
+                specialist_id = UUID(specialist)
+            except ValueError:
+                return response.Response({"specialist": ["Invalid specialist identifier."]}, status=400)
+            current = current.filter(specialist_id=specialist_id)
+            previous = previous.filter(specialist_id=specialist_id)
 
         def metrics(queryset):
             completed = queryset.filter(status=Appointment.Status.COMPLETED)

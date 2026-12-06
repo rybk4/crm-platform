@@ -62,9 +62,13 @@ function loadPercent(booked: number, available: number) {
   return available > 0 ? Math.round((booked / available) * 100) : 0
 }
 
-function specialistLoad(appointments: Appointment[], window: Window): SpecialistLoadItem[] {
+function specialistLoad(
+  appointments: Appointment[],
+  window: Window,
+  specialist = '',
+): SpecialistLoadItem[] {
   return db.specialists
-    .filter((specialist) => specialist.is_active)
+    .filter((item) => item.is_active && (!specialist || String(item.id) === specialist))
     .map((specialist) => {
       const own = appointments.filter((item) => item.specialist === specialist.id)
       const booked = bookedMinutes(own)
@@ -152,13 +156,21 @@ function cancelRate(appointments: Appointment[]) {
 }
 
 /** Свод показателей за период и за такой же предыдущий период — для сравнения. */
-export function computeAnalytics(periodDays: number, now = new Date()): AnalyticsSummary {
+export function computeAnalytics(
+  periodDays: number,
+  now = new Date(),
+  specialist = '',
+): AnalyticsSummary {
   const to = startOfDay(addDays(now, 1))
   const current: Window = { from: addDays(to, -periodDays), to }
   const previous: Window = { from: addDays(to, -periodDays * 2), to: current.from }
 
-  const inCurrent = db.appointments.filter((item) => inWindow(item, current))
-  const inPrevious = db.appointments.filter((item) => inWindow(item, previous))
+  const inCurrent = db.appointments.filter(
+    (item) => (!specialist || String(item.specialist) === specialist) && inWindow(item, current),
+  )
+  const inPrevious = db.appointments.filter(
+    (item) => (!specialist || String(item.specialist) === specialist) && inWindow(item, previous),
+  )
 
   const completedNow = inCurrent.filter((item) => item.status === 'completed').length
   const completedBefore = inPrevious.filter((item) => item.status === 'completed').length
@@ -166,10 +178,10 @@ export function computeAnalytics(periodDays: number, now = new Date()): Analytic
   const revenueBefore = revenueOf(inPrevious)
 
   const availableNow = db.specialists
-    .filter((specialist) => specialist.is_active)
+    .filter((item) => item.is_active && (!specialist || String(item.id) === specialist))
     .reduce((sum, specialist) => sum + availableMinutes(specialist, current), 0)
   const availableBefore = db.specialists
-    .filter((specialist) => specialist.is_active)
+    .filter((item) => item.is_active && (!specialist || String(item.id) === specialist))
     .reduce((sum, specialist) => sum + availableMinutes(specialist, previous), 0)
 
   return {
@@ -188,7 +200,7 @@ export function computeAnalytics(periodDays: number, now = new Date()): Analytic
     ),
     cancel_rate: metric(cancelRate(inCurrent), cancelRate(inPrevious)),
     revenue_by_day: revenueByDay(inCurrent, current),
-    specialist_load: specialistLoad(inCurrent, current),
+    specialist_load: specialistLoad(inCurrent, current, specialist),
     top_services: topServices(inCurrent),
     status_breakdown: appointmentStatuses.map((status) => ({
       status,

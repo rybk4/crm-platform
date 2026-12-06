@@ -71,3 +71,14 @@ export function labelStride(count: number, maxLabels: number) {
   if (count <= maxLabels) return 1
   return Math.ceil(count / maxLabels)
 }
+
+export function donutArcs(values: readonly number[]) {
+  const total = values.reduce((sum, value) => sum + Math.max(0, value), 0)
+  let offset = 0
+  return values.map((value) => {
+    const length = total > 0 ? (Math.max(0, value) / total) * 100 : 0
+    const arc = { length, offset }
+    offset += length
+    return arc
+  })
+}

@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 15px;
-  height: calc(100vh - 72px);
+  height: calc(100dvh - 82px);
   font-family: var(--app-reference-font-family);
 }
 .specialists-page__header h1 {

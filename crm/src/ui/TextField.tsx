@@ -7,6 +7,7 @@ export function TextField({
   id,
   name,
   label,
+  hideLabel = false,
   value,
   onChange,
   onBlur,
@@ -29,7 +30,7 @@ export function TextField({
     <MuiTextField
       id={id}
       name={name}
-      label={label}
+      label={hideLabel ? undefined : label}
       value={value}
       onBlur={onBlur}
       onChange={input.change}
@@ -47,7 +48,7 @@ export function TextField({
       placeholder={placeholder}
       fullWidth
       slotProps={{
-        htmlInput: { inputMode },
+        htmlInput: { inputMode, 'aria-label': hideLabel ? label : undefined },
         inputLabel: type === 'date' || mask === 'phone' ? { shrink: true } : undefined,
       }}
     />

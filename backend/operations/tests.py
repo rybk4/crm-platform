@@ -58,6 +58,34 @@ class OperationsApiTests(TestCase):
         self.assertEqual(analytics.status_code, 200)
         self.assertEqual(analytics.data["appointments"]["value"], 1)
 
+    def test_analytics_supports_day_and_year(self):
+        for period in (1, 365):
+            result = self.api.get(f"/api/analytics/summary/?period={period}")
+            self.assertEqual(result.status_code, 200)
+            self.assertEqual(result.data["period_days"], period)
+
+    def test_analytics_date_and_specialist_filter(self):
+        starts_at = timezone.now() - timedelta(days=2)
+        created = self.api.post("/api/appointments/", {
+            "specialist": str(self.staff.pk), "service": str(self.service.pk),
+            "client": str(self.client.pk), "starts_at": starts_at.isoformat(),
+            "status": "completed", "comment": "",
+        }, format="json")
+        self.assertEqual(created.status_code, 201, created.data)
+        selected_day = timezone.localtime(starts_at).date().isoformat()
+        params = {"period": 1, "date": selected_day, "specialist": str(self.staff.pk)}
+        result = self.api.get("/api/analytics/summary/", params)
+        self.assertEqual(result.data["appointments"]["value"], 1)
+        params["date"] = (timezone.localtime(starts_at).date() + timedelta(days=1)).isoformat()
+        result = self.api.get("/api/analytics/summary/", params)
+        self.assertEqual(result.data["appointments"]["value"], 0)
+        params["date"] = selected_day
+        params["specialist"] = "00000000-0000-0000-0000-000000000000"
+        result = self.api.get("/api/analytics/summary/", params)
+        self.assertEqual(result.data["appointments"]["value"], 0)
+        self.assertEqual(self.api.get("/api/analytics/summary/?date=2026-99-99").status_code, 400)
+        self.assertEqual(self.api.get("/api/analytics/summary/?specialist=invalid").status_code, 400)
+
     def test_client_data_is_isolated_by_organization(self):
         other = Organization.objects.create(name="Чужая")
         Client.objects.create(organization=other, first_name="Скрытый", phone_number="+77009998877")

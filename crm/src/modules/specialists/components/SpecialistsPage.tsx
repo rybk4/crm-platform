@@ -22,7 +22,6 @@ import { SpecialistDialog } from './SpecialistDialog'
 import type { SpecialistsPageProps } from './SpecialistsPage.types'
 export type { SpecialistsPageProps } from './SpecialistsPage.types'
 
-import './specialists-fonts.css'
 import './specialists-tools.css'
 import './specialists.css'
 

@@ -1,0 +1,53 @@
+.language-switcher {
+  min-width: 0;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+}
+.language-switcher legend {
+  padding: 4px 8px 8px;
+  color: var(--app-sidebar-muted);
+  font-size: 12px;
+}
+.language-switcher__track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.language-option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 4px;
+  border: 1px solid var(--app-sidebar-border);
+  border-radius: 10px;
+  color: var(--app-sidebar-muted);
+  background: var(--app-surface);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.language-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.language-option:hover {
+  background: var(--app-background);
+}
+.language-option[data-selected='true'] {
+  border-color: var(--app-primary-border);
+  color: var(--app-sidebar-active-text);
+  background: var(--app-primary-soft);
+}
+.language-option:focus-within {
+  outline: 2px solid var(--app-sidebar-active-text);
+  outline-offset: -2px;
+}
+.language-switcher:disabled .language-option {
+  opacity: 0.65;
+  cursor: wait;
+}

@@ -1,5 +1,6 @@
 import MenuItem from '@mui/material/MenuItem'
 import MuiTextField from '@mui/material/TextField'
+import { SelectChevron } from './SelectChevron'
 import type { SelectFieldProps } from './SelectField.types'
 export type { SelectOption, SelectFieldProps } from './SelectField.types'
 
@@ -25,6 +26,7 @@ export function SelectField({
       slotProps={{
         select: {
           displayEmpty: hideLabel,
+          IconComponent: SelectChevron,
           inputProps: hideLabel ? { 'aria-label': label } : undefined,
         },
       }}

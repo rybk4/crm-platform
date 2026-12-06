@@ -48,6 +48,26 @@ beforeEach(() => {
 })
 
 describe('useSpecialistDialog', () => {
+  it('initializes an inline profile form and updates the existing specialist', async () => {
+    const specialists = makeSpecialists()
+    const { result } = renderHook(
+      () => useSpecialistDialog({ defaultBranchId: 2, specialists, initialSpecialist: existing }),
+      { wrapper },
+    )
+    expect(result.current.form.first_name).toBe(existing.first_name)
+    expect(result.current.dirty).toBe(false)
+    act(() => result.current.patch({ first_name: 'Updated' }))
+    expect(result.current.dirty).toBe(true)
+    await act(() => result.current.submit())
+    expect(specialists.update.mutateAsync).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: existing.id,
+        input: expect.objectContaining({ first_name: 'Updated' }),
+      }),
+    )
+    expect(specialists.create.mutateAsync).not.toHaveBeenCalled()
+  })
+
   it('открывает создание с активным филиалом', () => {
     const { result } = renderHook(
       () => useSpecialistDialog({ defaultBranchId: 7, specialists: makeSpecialists() }),

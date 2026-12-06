@@ -6,8 +6,14 @@ class AnalyticsApi extends ApiClient {
     super('/api/analytics/')
   }
 
-  summary(period: AnalyticsPeriod, options?: { signal?: AbortSignal }) {
-    return this.get<AnalyticsSummary>('summary/', { ...options, params: { period } })
+  summary(
+    period: AnalyticsPeriod,
+    options?: { signal?: AbortSignal; date?: string; specialist?: string },
+  ) {
+    return this.get<AnalyticsSummary>('summary/', {
+      signal: options?.signal,
+      params: { period, date: options?.date, specialist: options?.specialist || undefined },
+    })
   }
 }
 

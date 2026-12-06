@@ -1,0 +1,137 @@
+.app-shell .MuiOutlinedInput-root,
+.side-panel .MuiOutlinedInput-root {
+  min-height: 52px;
+  border-radius: 16px;
+  background: var(--app-background);
+  font-size: 16px;
+}
+.app-shell .MuiOutlinedInput-notchedOutline,
+.side-panel .MuiOutlinedInput-notchedOutline {
+  border-color: transparent;
+}
+.app-shell .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline,
+.side-panel .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--app-primary-border);
+}
+.app-shell .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline,
+.side-panel .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-width: 1px;
+  border-color: var(--app-primary);
+}
+.app-shell .MuiInputLabel-root,
+.side-panel .MuiInputLabel-root {
+  color: var(--app-muted);
+  font-size: 16px;
+  transform: translate(14px, 15px);
+}
+.app-shell .MuiInputLabel-shrink,
+.side-panel .MuiInputLabel-shrink {
+  transform: translate(14px, 6px) scale(0.75);
+}
+.app-shell .MuiInputBase-input,
+.side-panel .MuiInputBase-input {
+  padding: 20px 16px 8px;
+}
+.app-shell .MuiOutlinedInput-root:not(:has(input[placeholder])):not(:has(label)) {
+  line-height: 24px;
+}
+.app-shell .MuiFormControl-root:not(:has(.MuiInputLabel-root)) .MuiInputBase-input,
+.side-panel .MuiFormControl-root:not(:has(.MuiInputLabel-root)) .MuiInputBase-input {
+  padding: 14px 16px;
+}
+.app-shell .MuiInputBase-multiline,
+.side-panel .MuiInputBase-multiline {
+  padding: 14px;
+}
+.app-shell .MuiInputBase-multiline textarea,
+.side-panel .MuiInputBase-multiline textarea {
+  padding: 8px 0;
+}
+.app-shell .MuiInputAdornment-positionStart {
+  color: var(--app-text);
+}
+.app-shell .MuiInputBase-root:has(input[type='search']) .MuiInputBase-input {
+  padding-left: 0;
+}
+.app-shell .MuiSelect-select,
+.side-panel .MuiSelect-select {
+  padding-right: 36px;
+}
+.app-shell .MuiButton-root,
+.side-panel .MuiButton-root {
+  padding-inline: 16px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  border-radius: 16px;
+}
+.app-shell .MuiButton-text,
+.side-panel .MuiButton-text {
+  background: var(--app-background);
+}
+.app-shell .MuiButton-text:hover,
+.side-panel .MuiButton-text:hover {
+  background: var(--app-primary-soft);
+}
+.app-shell .MuiButton-contained.MuiButton-colorError,
+.side-panel .MuiButton-contained.MuiButton-colorError {
+  color: var(--app-danger);
+  background: var(--app-background);
+}
+.app-shell .MuiButton-contained.MuiButton-colorError:hover,
+.side-panel .MuiButton-contained.MuiButton-colorError:hover {
+  background: var(--app-danger-soft);
+}
+.app-shell .MuiButton-contained.MuiButton-colorPrimary.Mui-disabled,
+.side-panel .MuiButton-contained.MuiButton-colorPrimary.Mui-disabled {
+  color: var(--app-on-primary);
+  background: var(--app-primary-border);
+}
+.app-shell .MuiTabs-root {
+  min-height: 48px;
+}
+.app-shell .MuiPaginationItem-root {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: var(--app-text);
+  background: var(--app-surface);
+  font-size: 14px;
+}
+.app-shell .MuiPaginationItem-root.Mui-selected {
+  border-color: var(--app-primary);
+  color: var(--app-text);
+  background: var(--app-surface);
+}
+.app-shell .MuiIconButton-root {
+  color: var(--app-text);
+}
+.app-shell .ui-action-menu__trigger.MuiIconButton-root {
+  color: var(--app-primary);
+  background: var(--app-background);
+}
+.app-shell .ui-action-menu__trigger circle {
+  r: 2px;
+}
+.app-shell .MuiPaper-root.ui-card,
+.app-shell .MuiPaper-root.stat-tile {
+  border-radius: 24px;
+  box-shadow: none;
+}
+.app-theme-root ::selection {
+  color: var(--app-on-primary);
+  background: var(--app-primary);
+}
+.app-theme-root {
+  caret-color: var(--app-primary);
+}
+.app-theme-root :focus-visible {
+  outline-color: var(--app-primary);
+}
+
+.app-shell .MuiFormControl-root .MuiInputBase-multiline textarea.MuiInputBase-input,
+.side-panel .MuiFormControl-root .MuiInputBase-multiline textarea.MuiInputBase-input {
+  padding: 0;
+}

@@ -1,7 +1,20 @@
 // Общая часть словаря: оболочка приложения, профиль, вход, ошибки и действия,
 // которые не принадлежат ни одному разделу.
 export const common = {
-  appName: 'CRM Platform',
+  sidebarSaving: 'Сохраняем изменения…',
+  sidebarAppointments: 'Журнал записей',
+  sidebarTeam: 'Команда',
+  sidebarBusiness: 'Управление бизнесом',
+  sidebarWorkspace: 'Рабочее пространство',
+  sidebarAccount: 'Меню аккаунта',
+  sidebarProfileSettings: 'Профиль и настройки',
+  sidebarSwitchBranch: 'Сменить филиал',
+  sidebarOrganizationSettings: 'Настройки организации',
+  sidebarHelp: 'Помощь и обучение',
+  sidebarSignOut: 'Выйти из аккаунта',
+  sidebarBackToAccount: 'Назад в меню аккаунта',
+
+  appName: 'Ana.Partners',
   skipToContent: 'Перейти к содержимому',
   openMenu: 'Открыть меню',
   closeMenu: 'Закрыть меню',
@@ -57,7 +70,8 @@ export const common = {
   supportContactHint: 'Сообщение откроется в WhatsApp',
   supportMessage: 'Здравствуйте, мне нужна помощь с CRM.',
   supportOpenWhatsapp: 'Открыть WhatsApp',
-  supportNotConfigured: 'Контакт поддержки задаётся переменной VITE_SUPPORT_PHONE.',
+  supportNotConfigured:
+    'Контакт поддержки пока не указан. Обратитесь к администратору организации.',
   addAppointment: 'Добавить запись',
   authWorkspace: 'Вход в рабочее пространство',
   authStepPhone: 'Номер телефона',

@@ -46,15 +46,15 @@
   background: var(--app-surface);
 }
 .side-panel__backdrop.MuiBackdrop-root {
-  background: color-mix(in srgb, var(--app-primary) 20%, transparent);
-  backdrop-filter: blur(2px);
+  background: color-mix(in srgb, var(--app-info) 20%, transparent);
+  backdrop-filter: blur(4px);
 }
 .side-panel--floating .side-panel__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 24px 24px 16px;
+  padding: 16px 16px 12px;
   flex-shrink: 0;
   border: 0;
 }
@@ -78,13 +78,13 @@
   background: var(--app-warning);
 }
 .side-panel--floating .side-panel__body {
-  padding: 24px;
+  padding: 0 16px 16px;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
 }
 .side-panel--floating .side-panel__footer {
-  padding: 16px 24px 24px;
+  padding: 16px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -102,4 +102,48 @@
 .side-panel .MuiInputBase-input {
   padding-top: 16px;
   padding-bottom: 16px;
+}
+
+.side-panel--floating .client-form__columns,
+.side-panel--floating .form-grid--three {
+  grid-template-columns: minmax(0, 1fr);
+}
+.side-panel--floating
+  .side-panel__footer
+  > .MuiButton-root:not(.MuiButton-contained.MuiButton-colorPrimary):not(
+    .MuiButton-contained.MuiButton-colorSecondary
+  ) {
+  order: 2;
+  color: var(--app-danger);
+  background: var(--app-background);
+}
+.side-panel--floating .client-form__section h2,
+.side-panel--floating .form-section h3 {
+  font-size: 16px;
+  font-weight: 400;
+}
+.side-panel--floating .form-section {
+  border: 0;
+  padding: 0;
+}
+.side-panel--floating .side-panel__header .MuiIconButton-root {
+  color: var(--app-muted);
+}
+
+.side-panel:has(.client-form) .MuiButton-contained.MuiButton-colorPrimary {
+  background: var(--app-info);
+}
+.side-panel .schedule-editor__row {
+  grid-template-columns: 34px minmax(0, 1fr);
+}
+.side-panel .certificate-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.side-panel .certificate-row > :nth-child(2) {
+  grid-column: 1;
+}
+
+.side-panel--floating .specialist-form > .form-section + .form-section {
+  padding-top: 0;
+  border-top: 0;
 }

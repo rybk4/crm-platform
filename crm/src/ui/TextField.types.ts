@@ -2,6 +2,7 @@ export interface TextFieldProps {
   id: string
   name: string
   label: string
+  hideLabel?: boolean
   value: string
   onChange: (value: string) => void
   onBlur?: () => void

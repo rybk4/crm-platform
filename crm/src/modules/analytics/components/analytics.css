@@ -1,10 +1,11 @@
 .analytics-page {
   display: grid;
-  gap: 18px;
+  gap: 16px;
+  max-width: 950px;
 }
 .analytics-kpi {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .analytics-grid {
@@ -50,5 +51,148 @@
 @media (max-width: 680px) {
   .analytics-kpi {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.analytics-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--app-border);
+}
+.analytics-tabs button {
+  padding: 0 16px;
+  height: 48px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--app-muted);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.analytics-tabs button[aria-selected='true'] {
+  border-bottom-color: var(--app-primary);
+  color: var(--app-text);
+}
+.analytics-periods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.analytics-periods > .MuiButton-root {
+  min-width: 130px;
+  color: var(--app-text);
+}
+.analytics-periods > .MuiButton-contained {
+  color: var(--app-on-primary);
+}
+.analytics-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.analytics-donut-card.MuiPaper-root {
+  padding: 16px;
+  border: 2px solid var(--app-background);
+  border-radius: 16px;
+}
+.analytics-donut-card .ui-card__copy h2 {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.analytics-donut-card .ui-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+}
+.analytics-donut-card__tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.analytics-donut-card__tools > .MuiButton-root {
+  flex: none;
+  color: var(--app-text);
+}
+.analytics-legend {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  justify-content: space-around;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 0;
+}
+.analytics-legend > div {
+  min-width: 0;
+  display: grid;
+  text-align: center;
+  color: var(--app-primary);
+}
+.analytics-legend strong {
+  font-size: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.analytics-legend span {
+  color: var(--app-muted);
+  font-size: 13px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.analytics-legend [data-tone='info'] {
+  color: var(--app-info);
+}
+.analytics-legend [data-tone='success'] {
+  color: var(--app-success);
+}
+.analytics-legend [data-tone='danger'] {
+  color: var(--app-danger);
+}
+.analytics-legend [data-tone='warning'] {
+  color: var(--app-warning);
+}
+@media (max-width: 1100px) {
+  .analytics-overview {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .analytics-donut-card__tools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .analytics-legend strong {
+    font-size: 16px;
+  }
+  .analytics-legend span {
+    font-size: 12px;
+  }
+  .analytics-periods > .MuiButton-root {
+    min-width: 0;
+    flex: 1;
+  }
+  .analytics-periods__date {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .analytics-legend {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 8px;
+  }
+  .analytics-legend span {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .analytics-legend--revenue {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .analytics-legend--revenue strong {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }

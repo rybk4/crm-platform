@@ -1,7 +1,6 @@
 import { useLocale } from '@/lib/i18n/LocaleContext'
 import { Avatar } from '@/ui/Avatar'
 import { Button } from '@/ui/Button'
-import { Icon } from '@/ui/Icon'
 import { clientInitials } from '../model'
 import type { ClientProfileHeaderProps } from './ClientProfileHeader.types'
 export type { ClientProfileHeaderProps } from './ClientProfileHeader.types'
@@ -11,8 +10,8 @@ export function ClientProfileHeader({ client, onBack }: ClientProfileHeaderProps
 
   return (
     <header className="client-detail__header">
-      <Button kind="quiet" startIcon={<Icon name="chevron-left" />} onClick={onBack}>
-        {t('backToClients')}
+      <Button className="client-detail__breadcrumb" kind="quiet" onClick={onBack}>
+        {t('clientsTitle')} / {t('clientEditTitle')}
       </Button>
       <div className="client-detail__person">
         <Avatar

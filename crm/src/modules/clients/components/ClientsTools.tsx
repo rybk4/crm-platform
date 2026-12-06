@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router-dom'
+
 import { useLocale } from '@/lib/i18n/LocaleContext'
 import type { TranslationKey } from '@/lib/i18n/messages'
 import { Button } from '@/ui/Button'
@@ -18,6 +20,7 @@ const sortLabels: Record<ClientSort, TranslationKey> = {
 
 export function ClientsTools({ filters, onAdd }: ClientsToolsProps) {
   const { t } = useLocale()
+  const navigate = useNavigate()
 
   return (
     <div className="clients-tools">
@@ -25,6 +28,7 @@ export function ClientsTools({ filters, onAdd }: ClientsToolsProps) {
         <SearchField
           id="clients-search"
           label={t('clientsSearch')}
+          hideLabel
           placeholder={t('clientsSearchPlaceholder')}
           value={filters.search}
           clearLabel={t('clearSearch')}
@@ -33,6 +37,7 @@ export function ClientsTools({ filters, onAdd }: ClientsToolsProps) {
         <SelectField
           id="clients-sort"
           label={t('clientSort')}
+          hideLabel
           value={filters.sort}
           options={clientSorts.map((sort) => ({ value: sort, label: t(sortLabels[sort]) }))}
           onChange={(value) => filters.setSort(value as ClientSort)}
@@ -48,9 +53,12 @@ export function ClientsTools({ filters, onAdd }: ClientsToolsProps) {
         </Button>
       </div>
 
-      <Button startIcon={<Icon name="plus" />} onClick={onAdd}>
-        {t('addClient')}
-      </Button>
+      <div className="clients-tools__actions">
+        <Button onClick={() => navigate('/campaigns')}>{t('navCampaigns')}</Button>
+        <Button kind="quiet" startIcon={<Icon name="plus" />} onClick={onAdd}>
+          {t('addClient')}
+        </Button>
+      </div>
     </div>
   )
 }

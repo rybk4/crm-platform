@@ -1,13 +1,13 @@
 import type { AppThemeDefinition } from './types'
 
 export const appTheme: AppThemeDefinition = {
-  fontFamily: 'Onest, Arial, sans-serif',
-  displayFontFamily: 'Onest, Arial, sans-serif',
-  referenceFontFamily: '"Specialists Inter", Arial, sans-serif',
+  fontFamily: 'Inter, Arial, sans-serif',
+  displayFontFamily: 'Inter, Arial, sans-serif',
+  referenceFontFamily: 'Inter, Arial, sans-serif',
   tokens: {
     background: '#F2F2F7',
     surface: '#FFFFFF',
-    surfaceMuted: '#F9F9FB',
+    surfaceMuted: '#F2F2F7',
     border: '#D5D5D9',
     muted: '#8A8A8A',
     text: '#000000',
@@ -18,11 +18,11 @@ export const appTheme: AppThemeDefinition = {
     primarySoft: '#EAF2FF',
     primaryBorder: '#A1C2FA',
     sidebar: '#FFFFFF',
-    sidebarText: '#000000',
-    sidebarMuted: '#8A8A8A',
-    sidebarBorder: '#F2F2F7',
+    sidebarText: '#24334B',
+    sidebarMuted: '#5F6C80',
+    sidebarBorder: '#E8EDF4',
     sidebarActive: '#4285F4',
-    sidebarActiveText: '#FFFFFF',
+    sidebarActiveText: '#1D4ED8',
     sidebarMarker: '#4285F4',
   },
 }

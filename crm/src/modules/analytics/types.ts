@@ -1,7 +1,7 @@
 import type { AppointmentStatus } from '@/modules/journal/types'
 import type { EntityId } from '@/lib/api/entityId'
 
-export const analyticsPeriods = [7, 30, 90] as const
+export const analyticsPeriods = [1, 7, 30, 90, 365] as const
 
 export type AnalyticsPeriod = (typeof analyticsPeriods)[number]
 

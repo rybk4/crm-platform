@@ -1,15 +1,13 @@
-import { useCallback, useRef } from 'react'
-
-import { useDismissOnOutside } from '@/lib/browser/useDismissOnOutside'
+import { useState } from 'react'
 
 import { useLocale } from '@/lib/i18n/LocaleContext'
-
 import { Avatar } from '@/ui/Avatar'
-import { Button } from '@/ui/Button'
 import { Icon } from '@/ui/Icon'
+import { Popover } from '@/ui/Popover'
 import { useProfileMenu } from '../hooks/useProfileMenu'
-import { BranchSwitcher } from './BranchSwitcher'
-import { LanguageSwitcher } from './LanguageSwitcher'
+import { subscriptionDaysLeft } from '../model'
+import { AccountMenuMain } from './AccountMenuMain'
+import { AccountMenuPanel } from './AccountMenuPanel'
 import type { ProfileMenuProps } from './ProfileMenu.types'
 export type { ProfileMenuProps } from './ProfileMenu.types'
 
@@ -19,81 +17,76 @@ export function ProfileMenu({
   onActiveBranchChange,
   onLocaleChange,
   onLogout,
+  onNavigate,
 }: ProfileMenuProps) {
   const { t } = useLocale()
+  const [renderedAt] = useState(Date.now)
   const menu = useProfileMenu({
     activeBranchId: user.active_branch,
     onActiveBranchChange,
     onLocaleChange,
   })
-
-  const triggerRef = useRef<HTMLButtonElement>(null)
-  const closeMenu = menu.close
-  const dismiss = useCallback(() => {
-    closeMenu()
-    triggerRef.current?.focus()
-  }, [closeMenu])
-  const rootRef = useDismissOnOutside<HTMLDivElement>(menu.open, dismiss)
-
   const displayName = user.name.trim() || user.phone_number
-  const avatarValue = user.name.trim().charAt(0).toUpperCase() || 'C'
-  const activeBranch = user.active_branch_details
+  const avatarValue = user.name.trim().charAt(0).toUpperCase() || 'A'
+  const daysLeft = subscriptionDaysLeft(user.subscription_expires_at, renderedAt)
+
+  function navigateAway() {
+    menu.close()
+    onNavigate?.()
+  }
 
   return (
-    <div ref={rootRef} className="sidebar-profile">
+    <div className="sidebar-profile">
       <button
-        ref={triggerRef}
         className="sidebar-account"
         type="button"
-        aria-label={t('activeBranch')}
+        aria-label={t('sidebarAccount')}
         aria-haspopup="dialog"
         aria-expanded={menu.open}
-        title={collapsed ? (activeBranch?.name ?? t('selectBranch')) : undefined}
-        onClick={menu.toggle}
+        title={collapsed ? displayName : undefined}
+        onClick={(event) => menu.openMenu(event.currentTarget)}
       >
         <Avatar className="sidebar-account__avatar" label={displayName} value={avatarValue} />
         <span className="sidebar-account__details">
-          <strong>{activeBranch?.name ?? t('selectBranch')}</strong>
-          <span>{activeBranch?.address ?? t('activeBranch')}</span>
+          <strong>{displayName}</strong>
+          <span>{t('sidebarProfileSettings')}</span>
         </span>
-        <span className="sidebar-account__chevron" aria-hidden="true" data-open={menu.open}>
-          <Icon name="chevron-up" size={18} />
+        <span className="sidebar-account__chevron">
+          <Icon name="chevron-up" size={16} variant="outline" />
         </span>
       </button>
-
-      {menu.open ? (
-        <div className="profile-popover" role="dialog" aria-label={t('profile')}>
-          <header className="profile-popover__header">
-            <Avatar label={displayName} value={avatarValue} />
-            <div>
-              <strong>{displayName}</strong>
-              <span>{user.phone_number}</span>
-            </div>
-          </header>
-
-          <BranchSwitcher
-            branches={menu.branches}
+      <Popover
+        anchor={menu.anchor}
+        onClose={menu.close}
+        label={t('sidebarAccount')}
+        placement="above"
+        className="account-popover"
+      >
+        {menu.view === 'main' ? (
+          <>
+            <header className="account-menu__identity">
+              <Avatar label={displayName} value={avatarValue} />
+              <div>
+                <strong>{displayName}</strong>
+                <span>{user.phone_number}</span>
+              </div>
+            </header>
+            <AccountMenuMain
+              branch={user.active_branch_details}
+              daysLeft={daysLeft}
+              onView={menu.setView}
+              onNavigate={navigateAway}
+              onLogout={onLogout}
+            />
+          </>
+        ) : (
+          <AccountMenuPanel
+            menu={menu}
             activeBranchId={user.active_branch}
-            loading={menu.loadingBranches}
-            disabled={menu.loadingBranches || menu.savingBranch}
-            onSelect={(branchId) => void menu.selectBranch(branchId)}
+            onNavigate={navigateAway}
           />
-
-          <LanguageSwitcher
-            disabled={menu.savingLocale}
-            onSelect={(item) => void menu.selectLocale(item)}
-          />
-
-          <Button
-            className="profile-popover__logout"
-            kind="quiet"
-            startIcon={<Icon name="logout" />}
-            onClick={onLogout}
-          >
-            {t('logout')}
-          </Button>
-        </div>
-      ) : null}
+        )}
+      </Popover>
     </div>
   )
 }

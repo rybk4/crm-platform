@@ -1,35 +1,36 @@
 .page-header {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
 }
 .page-header__copy {
   min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+.page-header__breadcrumb {
+  color: var(--app-muted);
+  font-size: 14px;
+  line-height: 21px;
 }
 .page-header__copy h1 {
   margin: 0;
   color: var(--app-text);
-  font-family: var(--app-display-font-family);
-  font-size: clamp(26px, 3vw, 36px);
-  letter-spacing: -0.035em;
-}
-.page-header__copy p {
-  max-width: 680px;
-  margin: 6px 0 0;
-  color: var(--app-muted);
-  line-height: 1.5;
+  font: 600 20px / 22px var(--app-font-family);
+  letter-spacing: 0;
 }
 .page-header__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 @media (max-width: 680px) {
   .page-header {
+    align-items: stretch;
     flex-direction: column;
   }
-  .page-header__actions,
-  .page-header__actions > button {
+  .page-header__actions {
     width: 100%;
   }
 }

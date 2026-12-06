@@ -8,6 +8,7 @@ import { ConfirmDialog } from '@/ui/ConfirmDialog'
 import { EmptyState } from '@/ui/EmptyState'
 import { Icon } from '@/ui/Icon'
 import { Loader } from '@/ui/Loader'
+import { PageHeader } from '@/ui/PageHeader'
 import { Pagination } from '@/ui/Pagination'
 import { useClientDialog } from '../hooks/useClientDialog'
 import { useClientFilters } from '../hooks/useClientFilters'
@@ -38,12 +39,7 @@ export function ClientsPage() {
 
   return (
     <section className="clients-page">
-      <header className="clients-page__header">
-        <h1>{t('clientsTitle')}</h1>
-        <span>
-          {view.total === 1 ? t('clientsCountOne') : t('clientsCount', { count: view.total })}
-        </span>
-      </header>
+      <PageHeader title={t('clientsTitle')} />
 
       <ClientsTools filters={filters} onAdd={dialog.openCreate} />
 

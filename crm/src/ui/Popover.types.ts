@@ -4,4 +4,6 @@ export interface PopoverProps {
   onClose: () => void
   children: ReactNode
   label: string
+  placement?: 'below' | 'above'
+  className?: string
 }

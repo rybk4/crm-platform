@@ -38,6 +38,8 @@ export const authRoutes = [
   route('get', '/api/users/me/', () => ok(session.user)),
 
   route('patch', '/api/users/me/', ({ body }) => {
+    // A response must be a new user object, as it is after JSON over HTTP.
+    session.user = { ...session.user }
     if (typeof body.locale === 'string') session.user.locale = body.locale as Locale
 
     if ('active_branch' in body) {

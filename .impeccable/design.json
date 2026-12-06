@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T16:40:34.583353+00:00",
+  "title": "Design System: Ana Partners CRM",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Primary",
+        "tonalRamp": [
+          "oklch(15% 0.1800 259.96)",
+          "oklch(26% 0.1800 259.96)",
+          "oklch(38% 0.1800 259.96)",
+          "oklch(49% 0.1800 259.96)",
+          "oklch(61% 0.1800 259.96)",
+          "oklch(72% 0.1800 259.96)",
+          "oklch(84% 0.1800 259.96)",
+          "oklch(95% 0.1800 259.96)"
+        ]
+      },
+      "primary-soft": {
+        "role": "primary",
+        "displayName": "Primary soft",
+        "tonalRamp": [
+          "oklch(15% 0.0195 260.17)",
+          "oklch(26% 0.0195 260.17)",
+          "oklch(38% 0.0195 260.17)",
+          "oklch(49% 0.0195 260.17)",
+          "oklch(61% 0.0195 260.17)",
+          "oklch(72% 0.0195 260.17)",
+          "oklch(84% 0.0195 260.17)",
+          "oklch(95% 0.0195 260.17)"
+        ]
+      },
+      "primary-border": {
+        "role": "primary",
+        "displayName": "Primary border",
+        "tonalRamp": [
+          "oklch(15% 0.0874 260.84)",
+          "oklch(26% 0.0874 260.84)",
+          "oklch(38% 0.0874 260.84)",
+          "oklch(49% 0.0874 260.84)",
+          "oklch(61% 0.0874 260.84)",
+          "oklch(72% 0.0874 260.84)",
+          "oklch(84% 0.0874 260.84)",
+          "oklch(95% 0.0874 260.84)"
+        ]
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0690 175.74)",
+          "oklch(26% 0.0690 175.74)",
+          "oklch(38% 0.0690 175.74)",
+          "oklch(49% 0.0690 175.74)",
+          "oklch(61% 0.0690 175.74)",
+          "oklch(72% 0.0690 175.74)",
+          "oklch(84% 0.0690 175.74)",
+          "oklch(95% 0.0690 175.74)"
+        ]
+      },
+      "info": {
+        "role": "secondary",
+        "displayName": "Info",
+        "tonalRamp": [
+          "oklch(15% 0.1932 299.96)",
+          "oklch(26% 0.1932 299.96)",
+          "oklch(38% 0.1932 299.96)",
+          "oklch(49% 0.1932 299.96)",
+          "oklch(61% 0.1932 299.96)",
+          "oklch(72% 0.1932 299.96)",
+          "oklch(84% 0.1932 299.96)",
+          "oklch(95% 0.1932 299.96)"
+        ]
+      },
+      "info-soft": {
+        "role": "secondary",
+        "displayName": "Info soft",
+        "tonalRamp": [
+          "oklch(15% 0.0225 305.60)",
+          "oklch(26% 0.0225 305.60)",
+          "oklch(38% 0.0225 305.60)",
+          "oklch(49% 0.0225 305.60)",
+          "oklch(61% 0.0225 305.60)",
+          "oklch(72% 0.0225 305.60)",
+          "oklch(84% 0.0225 305.60)",
+          "oklch(95% 0.0225 305.60)"
+        ]
+      },
+      "info-border": {
+        "role": "secondary",
+        "displayName": "Info border",
+        "tonalRamp": [
+          "oklch(15% 0.0974 302.52)",
+          "oklch(26% 0.0974 302.52)",
+          "oklch(38% 0.0974 302.52)",
+          "oklch(49% 0.0974 302.52)",
+          "oklch(61% 0.0974 302.52)",
+          "oklch(72% 0.0974 302.52)",
+          "oklch(84% 0.0974 302.52)",
+          "oklch(95% 0.0974 302.52)"
+        ]
+      },
+      "success": {
+        "role": "semantic",
+        "displayName": "Success",
+        "tonalRamp": [
+          "oklch(15% 0.1558 132.56)",
+          "oklch(26% 0.1558 132.56)",
+          "oklch(38% 0.1558 132.56)",
+          "oklch(49% 0.1558 132.56)",
+          "oklch(61% 0.1558 132.56)",
+          "oklch(72% 0.1558 132.56)",
+          "oklch(84% 0.1558 132.56)",
+          "oklch(95% 0.1558 132.56)"
+        ]
+      },
+      "success-soft": {
+        "role": "semantic",
+        "displayName": "Success soft",
+        "tonalRamp": [
+          "oklch(15% 0.0187 130.18)",
+          "oklch(26% 0.0187 130.18)",
+          "oklch(38% 0.0187 130.18)",
+          "oklch(49% 0.0187 130.18)",
+          "oklch(61% 0.0187 130.18)",
+          "oklch(72% 0.0187 130.18)",
+          "oklch(84% 0.0187 130.18)",
+          "oklch(95% 0.0187 130.18)"
+        ]
+      },
+      "success-border": {
+        "role": "semantic",
+        "displayName": "Success border",
+        "tonalRamp": [
+          "oklch(15% 0.0815 130.26)",
+          "oklch(26% 0.0815 130.26)",
+          "oklch(38% 0.0815 130.26)",
+          "oklch(49% 0.0815 130.26)",
+          "oklch(61% 0.0815 130.26)",
+          "oklch(72% 0.0815 130.26)",
+          "oklch(84% 0.0815 130.26)",
+          "oklch(95% 0.0815 130.26)"
+        ]
+      },
+      "warning": {
+        "role": "semantic",
+        "displayName": "Warning",
+        "tonalRamp": [
+          "oklch(15% 0.1698 83.99)",
+          "oklch(26% 0.1698 83.99)",
+          "oklch(38% 0.1698 83.99)",
+          "oklch(49% 0.1698 83.99)",
+          "oklch(61% 0.1698 83.99)",
+          "oklch(72% 0.1698 83.99)",
+          "oklch(84% 0.1698 83.99)",
+          "oklch(95% 0.1698 83.99)"
+        ]
+      },
+      "warning-soft": {
+        "role": "semantic",
+        "displayName": "Warning soft",
+        "tonalRamp": [
+          "oklch(15% 0.0335 94.05)",
+          "oklch(26% 0.0335 94.05)",
+          "oklch(38% 0.0335 94.05)",
+          "oklch(49% 0.0335 94.05)",
+          "oklch(61% 0.0335 94.05)",
+          "oklch(72% 0.0335 94.05)",
+          "oklch(84% 0.0335 94.05)",
+          "oklch(95% 0.0335 94.05)"
+        ]
+      },
+      "warning-border": {
+        "role": "semantic",
+        "displayName": "Warning border",
+        "tonalRamp": [
+          "oklch(15% 0.1169 91.33)",
+          "oklch(26% 0.1169 91.33)",
+          "oklch(38% 0.1169 91.33)",
+          "oklch(49% 0.1169 91.33)",
+          "oklch(61% 0.1169 91.33)",
+          "oklch(72% 0.1169 91.33)",
+          "oklch(84% 0.1169 91.33)",
+          "oklch(95% 0.1169 91.33)"
+        ]
+      },
+      "danger": {
+        "role": "semantic",
+        "displayName": "Danger",
+        "tonalRamp": [
+          "oklch(15% 0.2058 29.08)",
+          "oklch(26% 0.2058 29.08)",
+          "oklch(38% 0.2058 29.08)",
+          "oklch(49% 0.2058 29.08)",
+          "oklch(61% 0.2058 29.08)",
+          "oklch(72% 0.2058 29.08)",
+          "oklch(84% 0.2058 29.08)",
+          "oklch(95% 0.2058 29.08)"
+        ]
+      },
+      "danger-soft": {
+        "role": "semantic",
+        "displayName": "Danger soft",
+        "tonalRamp": [
+          "oklch(15% 0.0152 22.39)",
+          "oklch(26% 0.0152 22.39)",
+          "oklch(38% 0.0152 22.39)",
+          "oklch(49% 0.0152 22.39)",
+          "oklch(61% 0.0152 22.39)",
+          "oklch(72% 0.0152 22.39)",
+          "oklch(84% 0.0152 22.39)",
+          "oklch(95% 0.0152 22.39)"
+        ]
+      },
+      "danger-border": {
+        "role": "semantic",
+        "displayName": "Danger border",
+        "tonalRamp": [
+          "oklch(15% 0.1013 24.82)",
+          "oklch(26% 0.1013 24.82)",
+          "oklch(38% 0.1013 24.82)",
+          "oklch(49% 0.1013 24.82)",
+          "oklch(61% 0.1013 24.82)",
+          "oklch(72% 0.1013 24.82)",
+          "oklch(84% 0.1013 24.82)",
+          "oklch(95% 0.1013 24.82)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Background",
+        "tonalRamp": [
+          "oklch(15% 0.0066 286.27)",
+          "oklch(26% 0.0066 286.27)",
+          "oklch(38% 0.0066 286.27)",
+          "oklch(49% 0.0066 286.27)",
+          "oklch(61% 0.0066 286.27)",
+          "oklch(72% 0.0066 286.27)",
+          "oklch(84% 0.0066 286.27)",
+          "oklch(95% 0.0066 286.27)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00)",
+          "oklch(26% 0.0000 0.00)",
+          "oklch(38% 0.0000 0.00)",
+          "oklch(49% 0.0000 0.00)",
+          "oklch(61% 0.0000 0.00)",
+          "oklch(72% 0.0000 0.00)",
+          "oklch(84% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "tonalRamp": [
+          "oklch(15% 0.0054 286.29)",
+          "oklch(26% 0.0054 286.29)",
+          "oklch(38% 0.0054 286.29)",
+          "oklch(49% 0.0054 286.29)",
+          "oklch(61% 0.0054 286.29)",
+          "oklch(72% 0.0054 286.29)",
+          "oklch(84% 0.0054 286.29)",
+          "oklch(95% 0.0054 286.29)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00)",
+          "oklch(26% 0.0000 0.00)",
+          "oklch(38% 0.0000 0.00)",
+          "oklch(49% 0.0000 0.00)",
+          "oklch(61% 0.0000 0.00)",
+          "oklch(72% 0.0000 0.00)",
+          "oklch(84% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00)",
+          "oklch(26% 0.0000 0.00)",
+          "oklch(38% 0.0000 0.00)",
+          "oklch(49% 0.0000 0.00)",
+          "oklch(61% 0.0000 0.00)",
+          "oklch(72% 0.0000 0.00)",
+          "oklch(84% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Workspace title",
+        "purpose": "Main headings and floating panel headings."
+      },
+      "body": {
+        "displayName": "Operational body",
+        "purpose": "Record text and navigation labels."
+      },
+      "control": {
+        "displayName": "Control label",
+        "purpose": "Medium-weight action labels; field text uses regular weight at the same size."
+      },
+      "breadcrumb": {
+        "displayName": "Breadcrumb",
+        "purpose": "Muted workspace context above a title."
+      }
+    },
+    "shadows": [
+      {
+        "name": "action-menu",
+        "value": "0 12px 32px color-mix(in srgb, var(--app-text) 14%, transparent)",
+        "purpose": "Structural separation of action menus."
+      }
+    ],
+    "motion": [
+      {
+        "name": "theme-color",
+        "value": "color 180ms ease, background-color 180ms ease",
+        "purpose": "Theme wrapper color changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "toolbar-wide",
+        "value": "1350px"
+      },
+      {
+        "name": "toolbar-wrap",
+        "value": "1250px"
+      },
+      {
+        "name": "analytics-stack",
+        "value": "1100px"
+      },
+      {
+        "name": "report-stack",
+        "value": "900px"
+      },
+      {
+        "name": "mobile-shell",
+        "value": "860px"
+      },
+      {
+        "name": "client-service-stack",
+        "value": "720px"
+      },
+      {
+        "name": "header-specialist-stack",
+        "value": "680px"
+      },
+      {
+        "name": "generic-card-compact",
+        "value": "600px"
+      },
+      {
+        "name": "narrow",
+        "value": "480px"
+      }
+    ],
+    "backdrops": {
+      "floating-drawer": {
+        "background": "color-mix(in srgb, var(--app-info) 20%, transparent)",
+        "backdropFilter": "blur(4px)"
+      },
+      "mobile-navigation": {
+        "background": "color-mix(in srgb, var(--app-text) 28%, transparent)"
+      }
+    },
+    "colorRampNote": "Tonal ramps are synthesized OKLCH previews, not additional implemented application tokens.",
+    "sources": [
+      "crm/src/ui/theme/appTheme.ts",
+      "crm/src/ui/UiProvider.tsx",
+      "crm/src/index.css",
+      "crm/src/ui/controls.css",
+      "crm/src/ui/card.css",
+      "crm/src/ui/side-panel.css",
+      "crm/src/modules/shell/components/shell.css",
+      "crm/src/modules/shell/components/sidebar.css",
+      "crm/src/modules/clients/components/clients.css",
+      "crm/src/modules/services/components/services.css"
+    ],
+    "sidebar": {
+      "authority": "Explicit follow-up approval to improve the sidebar UI/UX; supersedes exact reference matching within this surface.",
+      "primary": ["overview", "journal", "clients", "specialists", "services"],
+      "businessGroup": ["analytics", "finance", "loyalty", "campaigns"],
+      "accountPanels": [
+        "branches",
+        "organization settings",
+        "language",
+        "help",
+        "subscription",
+        "sign out"
+      ],
+      "tokens": {
+        "text": "#24334B",
+        "muted": "#5F6C80",
+        "activeText": "#1D4ED8",
+        "border": "#E8EDF4"
+      },
+      "rowHeight": "44px",
+      "iconSize": "20px",
+      "itemRadius": "12px",
+      "mobile": "Focus-managed NavigationDrawer; close on route selection."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ordinary primary actions.",
+      "html": "<button class=\"ds-primary\">Добавить услугу</button>",
+      "css": ".ds-primary{font-family:var(--app-font-family, Inter, Arial, sans-serif);min-height:52px;padding:0 16px;border:0;border-radius:16px;font-size:16px;line-height:24px;font-weight:500;cursor:pointer;color:var(--app-on-primary,#FFFFFF);background:var(--app-primary,#4285F4)}.ds-primary:hover{background:rgb(46, 93, 170)}.ds-primary:focus-visible{outline-color:var(--app-primary,#4285F4);}.ds-primary:disabled{background:var(--app-primary-border,#A1C2FA)}"
+    },
+    {
+      "name": "Quiet button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary and add-record actions.",
+      "html": "<button class=\"ds-quiet\">Добавить клиента</button>",
+      "css": ".ds-quiet{font-family:var(--app-font-family, Inter, Arial, sans-serif);min-height:52px;padding:0 16px;border:0;border-radius:16px;font-size:16px;line-height:24px;font-weight:500;cursor:pointer;color:var(--app-primary,#4285F4);background:var(--app-background,#F2F2F7)}.ds-quiet:hover{background:var(--app-primary-soft,#EAF2FF)}.ds-quiet:focus-visible{outline-color:var(--app-primary,#4285F4);}"
+    },
+    {
+      "name": "Client save button",
+      "kind": "button",
+      "refersTo": "button-client-save",
+      "description": "Purple save action in a client editing panel.",
+      "html": "<button class=\"ds-client-save\">Сохранить</button>",
+      "css": ".ds-client-save{font-family:var(--app-font-family, Inter, Arial, sans-serif);min-height:52px;padding:0 16px;border:0;border-radius:16px;font-size:16px;line-height:24px;font-weight:500;cursor:pointer;color:var(--app-on-primary,#FFFFFF);background:var(--app-info,#AF79FF)}.ds-client-save:hover{background:var(--app-info,#AF79FF)}.ds-client-save:focus-visible{outline-color:var(--app-primary,#4285F4);}"
+    },
+    {
+      "name": "Search field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Unlabeled search field using the shared filled control.",
+      "html": "<input class=\"ds-search\" type=\"search\" aria-label=\"Поиск клиента\" placeholder=\"Поиск клиента\">",
+      "css": ".ds-search{font-family:var(--app-font-family, Inter, Arial, sans-serif);height:52px;max-width:100%;padding:14px 16px;border:1px solid transparent;border-radius:16px;color:var(--app-text,#000000);background:var(--app-background,#F2F2F7);font-size:16px}.ds-search::placeholder{color:var(--app-muted,#8A8A8A)}.ds-search:hover{border-color:var(--app-primary-border,#A1C2FA)}.ds-search:focus{outline:none;border-color:var(--app-primary,#4285F4)}"
+    },
+    {
+      "name": "Active navigation item",
+      "kind": "nav",
+      "refersTo": "navigation-item",
+      "description": "Rounded active navigation row in the redesigned sidebar; 44px target and consistent outline icon.",
+      "html": "<a class=\"ds-nav\" href=\"#clients\" aria-current=\"page\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m1-17a4 4 0 0 1 0 8m5 9v-2a4 4 0 0 0-3-4\"/></svg><span>Клиенты</span></a>",
+      "css": ".ds-nav{font-family:var(--app-font-family,Inter,Arial,sans-serif);min-height:44px;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--app-sidebar-active-text,#1D4ED8);text-decoration:none;font-size:14px;line-height:20px;font-weight:500;background:var(--app-primary-soft,#EAF2FF)}.ds-nav:hover{background:var(--app-background,#F2F2F7)}.ds-nav:focus-visible{outline:2px solid var(--app-sidebar-active-text,#1D4ED8);outline-offset:2px}"
+    },
+    {
+      "name": "Service chip",
+      "kind": "chip",
+      "refersTo": "service-chip",
+      "description": "Read-only service association on a record card.",
+      "html": "<span class=\"ds-service-chip\">Классический массаж</span>",
+      "css": ".ds-service-chip{font-family:var(--app-font-family, Inter, Arial, sans-serif);display:inline-block;padding:10px;border-radius:10px;color:var(--app-text,#000000);background:var(--app-background,#F2F2F7);font-size:14px;line-height:16px;white-space:nowrap}"
+    },
+    {
+      "name": "List card",
+      "kind": "card",
+      "refersTo": "list-card",
+      "description": "Flat record card with compact identity and gray association chip.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-identity\"><span class=\"ds-card-avatar\">АК</span><div>Алия Каримова<div class=\"ds-card-muted\">+7 700 000 00 00</div></div></div><span class=\"ds-card-chip\">Классический массаж</span></article>",
+      "css": ".ds-card{font-family:var(--app-font-family, Inter, Arial, sans-serif);display:flex;flex-direction:column;gap:14px;padding:16px;border:1px solid var(--app-border,#D5D5D9);border-radius:24px;color:var(--app-text,#000000);background:var(--app-surface,#FFFFFF);font-size:14px;box-shadow:none}.ds-card-identity{display:flex;align-items:center;gap:8px;line-height:16px}.ds-card-avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--app-info,#AF79FF);color:var(--app-on-primary,#FFFFFF);font-size:13px;font-weight:600}.ds-card-muted{color:var(--app-muted,#8A8A8A)}.ds-card-chip{align-self:start;padding:10px;border-radius:10px;background:var(--app-background,#F2F2F7);line-height:16px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Ana Partners reference",
+    "overview": "The approved Ana Partners application is the visual authority. This document records the implemented shared system, rather than claiming exact screenshot fidelity. Its character is quiet and functional: white rounded work surfaces on a pale gray canvas, black operational text, compact headings, and blue actions. Purple identifies client-related accents and the client save action; semantic colors retain their meaning across modules.",
+    "keyCharacteristics": [
+      "Rounded white surfaces with fine borders and minimal resting shadows.",
+      "One local Inter family for navigation, records, forms, and headings.",
+      "Consistent controls, list cards, and floating editing panels across the CRM.",
+      "Actual record content and full supported workflows take precedence over matching reference sample data."
+    ],
+    "rules": [
+      {
+        "name": "Shared Source",
+        "body": "Read the active palette from `appTheme.ts` and its `UiProvider` variables. Root CSS contains fallback values; they are not the active authenticated workspace palette. Status colors are defined separately in `src/index.css`.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** use the active shared theme, local Inter, shared controls, and copied Ana assets.",
+      "**Do** preserve real records, supported fields, actions, translations, and semantic status meanings.",
+      "**Do** reuse rounded white surfaces and fine borders across retained CRM modules.",
+      "**Do** preserve responsive wrapping, drawer scrolling, and keyboard-accessible controls."
+    ],
+    "donts": [
+      "**Don't** edit the running reference application or make it an application dependency.",
+      "**Don't** replace real analytics values or records with reference sample content.",
+      "**Don't** remove fields, secondary modules, or working actions to match a static capture.",
+      "**Don't** treat fallback root colors or a one-off module style as the shared visual authority."
+    ]
+  }
+}

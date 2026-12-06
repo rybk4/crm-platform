@@ -1,9 +1,14 @@
 import type { ReactNode } from 'react'
 
 import type { IconName } from './names'
+import { workspaceIconPaths } from './workspaceIconPaths'
 
 /** Контуры иконок в сетке 24×24: заливку и обводку задаёт компонент Icon. */
 export const iconPaths: Record<IconName, ReactNode> = {
+  ...workspaceIconPaths,
+  'arrow-down': <path d="M12 3v14m-5-5 5 5 5-5M4 21h16" />,
+  'arrow-left': <path d="M20 12H4m6-6-6 6 6 6" />,
+  'arrow-right': <path d="M4 12h16m-6-6 6 6-6 6" />,
   alert: (
     <>
       <path d="M12 9v4" />

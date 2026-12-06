@@ -46,3 +46,39 @@ export function filterBySpecialist(services: Service[], specialistFilter: string
       item.specialists?.some((id) => String(id) === specialistFilter),
   )
 }
+
+export type ServiceSort = 'none' | 'name' | 'price' | 'duration'
+
+export interface ServiceFilters {
+  search: string
+  category: string
+  specialist: string
+  sort: ServiceSort
+}
+
+export function arrangeServices(services: readonly Service[], filters: ServiceFilters) {
+  const query = filters.search.trim().toLocaleLowerCase()
+  const items = filterBySpecialist([...services], filters.specialist).filter(
+    (item) =>
+      (!query || `${item.name} ${item.description}`.toLocaleLowerCase().includes(query)) &&
+      (!filters.category || item.category_name === filters.category),
+  )
+  if (filters.sort === 'none') return items
+  return items.sort((a, b) =>
+    filters.sort === 'price'
+      ? Number(a.price) - Number(b.price)
+      : filters.sort === 'duration'
+        ? a.duration_minutes - b.duration_minutes
+        : a.name.localeCompare(b.name),
+  )
+}
+
+export function serviceInitials(name: string) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word.charAt(0))
+    .join('')
+    .toUpperCase()
+}

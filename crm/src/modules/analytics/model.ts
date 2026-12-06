@@ -3,6 +3,8 @@ import type { StatDirection } from '@/ui/StatTile'
 import type { AnalyticsMetric, AnalyticsPeriod, AnalyticsSummary } from './types'
 
 export const periodLabelKeys: Record<AnalyticsPeriod, TranslationKey> = {
+  1: 'analyticsPeriod1',
+  365: 'analyticsPeriod365',
   7: 'analyticsPeriod7',
   30: 'analyticsPeriod30',
   90: 'analyticsPeriod90',

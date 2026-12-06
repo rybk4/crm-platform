@@ -91,6 +91,12 @@ export function TrendChart({
             ) : null,
           )}
 
+          {plotted.length === 1 ? (
+            <circle className="chart__marker" cx={plotted[0].x} cy={plotted[0].y} r={5}>
+              <title>{formatValue(points[0].value)}</title>
+            </circle>
+          ) : null}
+
           {active ? (
             <g>
               <line

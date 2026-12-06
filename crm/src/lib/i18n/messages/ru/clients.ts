@@ -1,11 +1,15 @@
 // Раздел «Клиенты»: база, карточки, профиль и история посещений.
 export const clients = {
+  clientGenderMaleShort: 'Муж.',
+  clientGenderFemaleShort: 'Жен.',
+  clientExtraFields: 'Рост, вес и скидка',
+  clientEditTitle: 'Редактирование клиента',
   clientsTitle: 'Клиенты',
   clientsEmptyTitle: 'Клиентская база пока пуста',
   clientsEmptyDescription:
     'Добавьте первого клиента — история визитов и суммы будут собираться автоматически.',
   clientsSearch: 'Поиск клиента',
-  clientsSearchPlaceholder: 'Имя, телефон или заметка',
+  clientsSearchPlaceholder: 'Поиск клиента',
   clientsPages: 'Страницы списка клиентов',
   clientsCount: 'Клиентов: {count}',
   clientsCountOne: '1 клиент',

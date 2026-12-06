@@ -1,3 +1,4 @@
+import { sameEntityId } from '@/lib/api/entityId'
 import { useLocale } from '@/lib/i18n/LocaleContext'
 import type { BranchSwitcherProps } from './BranchSwitcher.types'
 export type { BranchSwitcherProps } from './BranchSwitcher.types'
@@ -23,13 +24,13 @@ export function BranchSwitcher({
           <label
             key={branch.id}
             className="branch-option"
-            data-selected={activeBranchId === branch.id}
+            data-selected={sameEntityId(activeBranchId, branch.id)}
           >
             <input
               type="radio"
               name="active-branch"
               value={branch.id}
-              checked={activeBranchId === branch.id}
+              checked={sameEntityId(activeBranchId, branch.id)}
               onChange={() => onSelect(branch.id)}
             />
             <span className="branch-option__indicator" aria-hidden="true" />

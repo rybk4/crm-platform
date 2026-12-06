@@ -21,64 +21,71 @@
 }
 
 .clients-page {
-  display: grid;
-  gap: 16px;
-}
-.clients-page__header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
+  flex-direction: column;
+  gap: 15px;
+  height: calc(100dvh - 82px);
 }
-.clients-page__header h1 {
-  margin: 0;
-  font-family: var(--app-display-font-family);
-  font-size: 24px;
-  font-weight: 600;
-}
-.clients-page__header span {
-  color: var(--app-muted);
-  font-size: 14px;
-}
-
 .clients-tools {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+  flex: none;
 }
 .clients-tools__filters {
   display: grid;
-  grid-template-columns: 230px 230px auto;
-  align-items: start;
+  grid-template-columns: 230px 230px;
   gap: 16px;
 }
-.clients-tools .MuiButton-root {
-  min-height: 52px;
-  border-radius: 12px;
+.clients-tools__filter.MuiButton-root {
+  grid-column: 1;
+  justify-self: start;
+  min-width: 64px;
+  width: auto;
+  height: 52px;
+  padding-inline: 24px;
+  border: 0;
+  color: var(--app-primary);
+  background: var(--app-background);
 }
 .clients-tools__filter .MuiButton-startIcon {
   margin: 0;
 }
-.clients-tools__filter .MuiButton-startIcon + * {
-  margin-left: 8px;
+.clients-tools__actions {
+  display: flex;
+  gap: 16px;
+  align-items: start;
 }
-
+.clients-tools__actions .MuiButton-root {
+  height: 52px;
+  white-space: nowrap;
+}
+.clients-tools__actions .MuiButton-text {
+  min-width: 230px;
+}
 .client-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  min-height: 0;
+  overflow-y: auto;
+  align-content: start;
+  scrollbar-width: none;
 }
 .client-grid .client-card {
   min-width: 0;
+  min-height: 184px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   padding: 16px;
   border: 1px solid var(--app-border);
   border-radius: 24px;
   box-shadow: none;
+}
+.clients-page > .ui-pagination {
+  margin-top: auto;
+  padding-top: 0;
 }
 .client-card__header,
 .client-card__person,
@@ -115,7 +122,7 @@
 .client-card__identity {
   min-width: 0;
   display: grid;
-  gap: 2px;
+  gap: 0;
 }
 .client-card__identity strong,
 .client-card__identity small {
@@ -151,9 +158,11 @@
 }
 .client-card__services span {
   min-width: 0;
-  flex: 0 1 auto;
+  flex: none;
+  max-width: calc((100% - 60px) / 2);
   overflow: hidden;
-  padding: 8px 10px;
+  padding: 10px;
+  line-height: 16px;
   border-radius: 10px;
   background: var(--app-surface-muted);
   font-size: 14px;
@@ -181,6 +190,7 @@
 }
 .client-card__visit-list span {
   min-width: 40px;
+  line-height: 16px;
   flex: none;
   padding: 6px;
   border: 1px solid var(--client-tone);
@@ -209,11 +219,32 @@
   font-weight: 600;
 }
 
+@media (max-width: 1250px) {
+  .clients-tools {
+    flex-wrap: wrap;
+  }
+  .clients-tools__actions {
+    margin-left: auto;
+  }
+}
 @media (max-width: 720px) {
+  .clients-page {
+    height: auto;
+  }
+  .client-grid {
+    grid-template-columns: 1fr;
+  }
   .clients-tools,
   .clients-tools__filters {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
+  }
+  .clients-tools__actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .clients-tools__actions .MuiButton-root {
+    flex: 1;
   }
 }

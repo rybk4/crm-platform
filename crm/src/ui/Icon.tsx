@@ -1,10 +1,14 @@
+import { referenceIconAssets } from './icons/referenceIconAssets'
 import { iconPaths } from './icons/iconPaths'
 import type { IconProps } from './Icon.types'
 export type { IconProps } from './Icon.types'
 
 export type { IconName } from './icons/names'
 
-export function Icon({ name, size = 20 }: IconProps) {
+export function Icon({ name, size = 20, variant = 'reference' }: IconProps) {
+  const referenceAsset = referenceIconAssets[name]
+  if (referenceAsset && variant === 'reference')
+    return <img src={referenceAsset} width={size} height={size} alt="" aria-hidden="true" />
   return (
     <svg
       width={size}

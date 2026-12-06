@@ -4,11 +4,11 @@
 .client-detail__header {
   display: grid;
   gap: 8px;
-  padding: 0 8px;
+  padding: 0;
 }
 .client-detail__header > button {
   justify-self: start;
-  min-height: 32px;
+  min-height: 21px;
   padding-inline: 0;
 }
 .client-detail__person {
@@ -188,4 +188,20 @@
   .visit-history__period {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.app-shell .client-detail__breadcrumb.MuiButton-root {
+  padding: 0;
+  min-height: 21px;
+  background: transparent;
+  color: var(--app-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+}
+.client-detail__panel .client-profile-form__actions .MuiButton-contained.MuiButton-colorPrimary {
+  background: var(--app-info);
+}
+.client-detail__panel .MuiButton-contained.MuiButton-colorPrimary.Mui-disabled {
+  background: color-mix(in srgb, var(--app-info) 60%, var(--app-surface));
 }

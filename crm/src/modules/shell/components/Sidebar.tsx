@@ -1,15 +1,11 @@
-import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
-import { isDemoMode } from '@/lib/api/demoMode'
-
+import brandLogo from '@/assets/ana-partners.svg'
 import { useLocale } from '@/lib/i18n/LocaleContext'
-
 import { Icon } from '@/ui/Icon'
 import { IconButton } from '@/ui/IconButton'
-
-import { navigationItems } from '../navigation'
 import { ProfileMenu } from './ProfileMenu'
+import { SidebarNavigation } from './SidebarNavigation'
 import type { SidebarProps } from './Sidebar.types'
 export type { SidebarProps } from './Sidebar.types'
 
@@ -25,14 +21,6 @@ export function Sidebar({
   onToggleCollapsed,
 }: SidebarProps) {
   const { t } = useLocale()
-  const [renderedAt] = useState(() => Date.now())
-  const subscriptionDays = user.subscription_expires_at
-    ? Math.max(
-        0,
-        Math.ceil((new Date(user.subscription_expires_at).getTime() - renderedAt) / 86_400_000),
-      )
-    : null
-
   return (
     <aside
       id="app-sidebar"
@@ -42,62 +30,44 @@ export function Sidebar({
       data-open={open}
     >
       <div className="sidebar-brand">
-        <div className="brand-mark" aria-hidden="true">
-          C
-        </div>
-        <span className="sidebar-brand__name">{t('appName')}</span>
+        <Link
+          className="sidebar-brand__link"
+          to="/overview"
+          aria-label={t('appName')}
+          onClick={mobile ? onClose : undefined}
+        >
+          <img className="sidebar-brand__logo" src={brandLogo} alt="" />
+          <span className="sidebar-brand__name">{t('appName')}</span>
+        </Link>
         <IconButton
           className="sidebar-brand__toggle"
           ariaLabel={mobile ? t('closeMenu') : collapsed ? t('expandMenu') : t('collapseMenu')}
           title={mobile ? t('closeMenu') : collapsed ? t('expandMenu') : t('collapseMenu')}
           onClick={mobile ? onClose : onToggleCollapsed}
         >
-          <Icon name={mobile ? 'close' : 'menu'} />
+          <Icon name={mobile ? 'close' : 'panel-left'} size={19} variant="outline" />
         </IconButton>
       </div>
-
-      <nav className="sidebar-nav" aria-label={t('crmSections')}>
-        {navigationItems.map((item) => (
-          <NavLink
-            key={item.section}
-            className="sidebar-nav__item"
-            to={item.path}
-            end={item.path === '/'}
-            title={collapsed ? t(item.labelKey) : undefined}
-            onClick={mobile ? onClose : undefined}
-          >
-            <span className="sidebar-nav__icon">
-              <Icon name={item.icon} />
-            </span>
-            <span className="sidebar-nav__label">{t(item.labelKey)}</span>
-          </NavLink>
-        ))}
-      </nav>
-
-      {isDemoMode() ? (
-        <p className="sidebar-demo" title={t('demoDataHint')}>
-          <span aria-hidden="true" />
-          <span className="sidebar-demo__label">{t('demoDataBadge')}</span>
-        </p>
-      ) : null}
-
-      {subscriptionDays !== null ? (
-        <p className="sidebar-subscription" data-expired={subscriptionDays === 0}>
-          <Icon name="calendar" size={18} />
-          <span className="sidebar-subscription__label">
-            {subscriptionDays === 0
-              ? t('subscriptionExpired')
-              : t('subscriptionDaysLeft', { count: subscriptionDays })}
-          </span>
-        </p>
-      ) : null}
-
+      <div
+        className="sidebar-workspace"
+        title={user.active_branch_details?.name ?? t('selectBranch')}
+      >
+        <span className="sidebar-workspace__icon">
+          <Icon name="building" size={19} variant="outline" />
+        </span>
+        <div className="sidebar-workspace__copy">
+          <span>{user.active_branch_details?.organization_name ?? t('sidebarWorkspace')}</span>
+          <strong>{user.active_branch_details?.name ?? t('selectBranch')}</strong>
+        </div>
+      </div>
+      <SidebarNavigation collapsed={collapsed} onNavigate={mobile ? onClose : undefined} />
       <ProfileMenu
         collapsed={collapsed}
         user={user}
         onActiveBranchChange={onActiveBranchChange}
         onLocaleChange={onLocaleChange}
         onLogout={onLogout}
+        onNavigate={mobile ? onClose : undefined}
       />
     </aside>
   )

@@ -30,7 +30,7 @@ export function SearchField({
         input: {
           startAdornment: (
             <InputAdornment position="start">
-              <Icon name="search" size={18} />
+              <Icon name="search" size={24} />
             </InputAdornment>
           ),
           endAdornment:

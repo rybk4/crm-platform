@@ -5,7 +5,7 @@
 .specialist-profile-header {
   display: grid;
   gap: 8px;
-  padding: 0 8px;
+  padding: 0;
 }
 .specialist-profile-header > button {
   justify-self: start;
@@ -18,14 +18,14 @@
   align-items: center;
   gap: 8px;
 }
-.specialist-profile-header__avatar {
-  width: 32px !important;
-  height: 32px !important;
-  border-radius: 10px !important;
-  color: var(--app-on-primary) !important;
-  background: var(--app-primary) !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
+.specialist-profile-header__avatar.MuiAvatar-root {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--app-on-primary);
+  background: var(--app-primary);
+  font-size: 12px;
+  font-weight: 600;
 }
 .specialist-profile-header__copy {
   min-width: 0;

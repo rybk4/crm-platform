@@ -2,11 +2,11 @@ import { useLocale } from '@/lib/i18n/LocaleContext'
 import { parseEntityId } from '@/lib/api/entityId'
 
 import { Button } from '@/ui/Button'
-import { Checkbox } from '@/ui/Checkbox'
 import { Dialog } from '@/ui/Dialog'
 import { SelectField } from '@/ui/SelectField'
 import { TextField } from '@/ui/TextField'
 
+import { SpecialistPersonalFields } from './SpecialistPersonalFields'
 import { CertificateList } from './CertificateList'
 import { ScheduleEditor } from './ScheduleEditor'
 import type { SpecialistDialogProps } from './SpecialistDialog.types'
@@ -21,7 +21,7 @@ export function SpecialistDialog({ dialog, branches, saving }: SpecialistDialogP
   return (
     <Dialog
       open={dialog.open}
-      title={dialog.editing ? t('editSpecialist') : t('addSpecialist')}
+      title={dialog.editing ? t('editSpecialist') : t('specialistCreateTitle')}
       onClose={() => !saving && dialog.close()}
       actions={
         <>
@@ -36,6 +36,34 @@ export function SpecialistDialog({ dialog, branches, saving }: SpecialistDialogP
     >
       <div className="specialist-form">
         <section className="form-section">
+          <h3>{t('specialist')}</h3>
+          <SpecialistPersonalFields form={form} patch={patch} />
+        </section>
+        <section className="form-section">
+          <h3>{t('specialty')}</h3>
+          <TextField
+            id="specialist-job-title"
+            name="job_title"
+            label={t('jobTitle')}
+            value={form.job_title}
+            onChange={(job_title) => patch({ job_title })}
+          />
+        </section>
+        <section className="form-section">
+          <h3>{t('additionalInformation')}</h3>
+          <TextField
+            id="specialist-bio"
+            hideLabel
+            name="bio"
+            label={t('bio')}
+            value={form.bio}
+            onChange={(bio) => patch({ bio })}
+            multiline
+            rows={4}
+          />
+        </section>
+        <details className="specialist-form__advanced">
+          <summary>{t('specialistAdvancedSettings')}</summary>
           <SelectField
             id="specialist-branch"
             label={t('branch')}
@@ -44,89 +72,20 @@ export function SpecialistDialog({ dialog, branches, saving }: SpecialistDialogP
             onChange={(value) => patch({ branch: parseEntityId(value) })}
             required
           />
+          <section className="form-section">
+            <h3>{t('schedule')}</h3>
+            <ScheduleEditor schedule={form.schedule} onChange={dialog.patchScheduleDay} />
+          </section>
 
-          <div className="form-grid form-grid--three">
-            <TextField
-              id="specialist-last-name"
-              name="last_name"
-              label={t('lastName')}
-              value={form.last_name}
-              onChange={(value) => patch({ last_name: value })}
-              required
+          <section className="form-section">
+            <CertificateList
+              certificates={form.certificates}
+              onAdd={dialog.addCertificate}
+              onChange={dialog.patchCertificate}
+              onRemove={dialog.removeCertificate}
             />
-            <TextField
-              id="specialist-first-name"
-              name="first_name"
-              label={t('firstName')}
-              value={form.first_name}
-              onChange={(value) => patch({ first_name: value })}
-              required
-            />
-            <TextField
-              id="specialist-middle-name"
-              name="middle_name"
-              label={t('middleName')}
-              value={form.middle_name}
-              onChange={(value) => patch({ middle_name: value })}
-            />
-          </div>
-
-          <div className="form-grid">
-            <TextField
-              id="specialist-job-title"
-              name="job_title"
-              label={t('jobTitle')}
-              value={form.job_title}
-              onChange={(value) => patch({ job_title: value })}
-            />
-            <TextField
-              id="specialist-phone"
-              name="phone_number"
-              label={t('phone')}
-              value={form.phone_number}
-              onChange={(value) => patch({ phone_number: value })}
-              type="tel"
-              inputMode="tel"
-            />
-          </div>
-
-          <TextField
-            id="specialist-photo"
-            name="photo_url"
-            label={t('photoUrl')}
-            value={form.photo_url}
-            onChange={(value) => patch({ photo_url: value })}
-            type="url"
-          />
-          <TextField
-            id="specialist-bio"
-            name="bio"
-            label={t('bio')}
-            value={form.bio}
-            onChange={(value) => patch({ bio: value })}
-            multiline
-            rows={3}
-          />
-          <Checkbox
-            label={t('active')}
-            checked={form.is_active}
-            onChange={(value) => patch({ is_active: value })}
-          />
-        </section>
-
-        <section className="form-section">
-          <h3>{t('schedule')}</h3>
-          <ScheduleEditor schedule={form.schedule} onChange={dialog.patchScheduleDay} />
-        </section>
-
-        <section className="form-section">
-          <CertificateList
-            certificates={form.certificates}
-            onAdd={dialog.addCertificate}
-            onChange={dialog.patchCertificate}
-            onRemove={dialog.removeCertificate}
-          />
-        </section>
+          </section>
+        </details>
       </div>
     </Dialog>
   )

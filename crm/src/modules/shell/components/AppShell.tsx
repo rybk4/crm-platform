@@ -20,12 +20,17 @@ import { useLocale } from '@/lib/i18n/LocaleContext'
 
 import { Icon } from '@/ui/Icon'
 import { IconButton } from '@/ui/IconButton'
-import { Sidebar } from './Sidebar'
+import { SidebarHost } from './SidebarHost'
 import { HelpPage } from './HelpPage'
 import type { AppShellProps } from './AppShell.types'
 export type { AppShellProps } from './AppShell.types'
 
 import './shell.css'
+import './sidebar.css'
+import './sidebar-responsive.css'
+import './profile-menu.css'
+import './language-switcher.css'
+import './branch-switcher.css'
 
 export function AppShell({ user, onActiveBranchChange, onLocaleChange, onLogout }: AppShellProps) {
   const { t } = useLocale()
@@ -47,7 +52,7 @@ export function AppShell({ user, onActiveBranchChange, onLocaleChange, onLogout 
       </a>
 
       {!mobile || mobileOpen ? (
-        <Sidebar
+        <SidebarHost
           collapsed={collapsed}
           mobile={mobile}
           open
@@ -60,22 +65,13 @@ export function AppShell({ user, onActiveBranchChange, onLocaleChange, onLogout 
         />
       ) : null}
 
-      {mobile && mobileOpen ? (
-        <button
-          className="sidebar-backdrop"
-          type="button"
-          aria-label={t('closeMenu')}
-          onClick={() => setMobileOpen(false)}
-        />
-      ) : null}
-
       <div className="app-workspace">
-        {mobile && !mobileOpen ? (
+        {mobile ? (
           <IconButton
             className="mobile-menu-trigger"
             ariaLabel={t('openMenu')}
             ariaControls="app-sidebar"
-            expanded={false}
+            expanded={mobileOpen}
             onClick={() => setMobileOpen(true)}
           >
             <Icon name="menu" />
@@ -84,8 +80,9 @@ export function AppShell({ user, onActiveBranchChange, onLocaleChange, onLogout 
 
         <main ref={contentRef} id="main-content" className="app-content" tabIndex={-1}>
           <Routes>
+            <Route path="/" element={<Navigate to="/journal" replace />} />
             <Route
-              path="/"
+              path="/overview"
               element={<DashboardPage key={user.active_branch ?? 'none'} user={user} />}
             />
             <Route

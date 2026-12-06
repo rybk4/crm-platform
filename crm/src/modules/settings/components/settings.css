@@ -3,7 +3,7 @@
 }
 .settings-tabs {
   display: flex;
-  margin-top: 14px;
+  margin-top: 0;
   overflow-x: auto;
   border-bottom: 1px solid var(--app-border);
 }
@@ -157,4 +157,8 @@
   .organization-photos {
     justify-content: center;
   }
+}
+
+.organization-settings__section:nth-child(2) {
+  gap: 8px;
 }

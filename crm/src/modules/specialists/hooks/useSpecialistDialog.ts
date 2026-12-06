@@ -13,16 +13,23 @@ import type { Specialist, SpecialistCertificate, SpecialistInput, WorkSchedule }
 import { useSpecialists } from './useSpecialists'
 
 interface UseSpecialistDialogOptions {
+  initialSpecialist?: Specialist
   defaultBranchId: EntityId
   specialists: Pick<ReturnType<typeof useSpecialists>, 'create' | 'update'>
 }
 
 /** Состояние формы специалиста: открытие, правки полей и отправка. */
-export function useSpecialistDialog({ defaultBranchId, specialists }: UseSpecialistDialogOptions) {
+export function useSpecialistDialog({
+  defaultBranchId,
+  specialists,
+  initialSpecialist,
+}: UseSpecialistDialogOptions) {
   const { t } = useLocale()
   const [open, setOpen] = useState(false)
-  const [editing, setEditing] = useState<Specialist | null>(null)
-  const [form, setForm] = useState<SpecialistInput>(() => emptySpecialistForm())
+  const [editing, setEditing] = useState<Specialist | null>(initialSpecialist ?? null)
+  const [form, setForm] = useState<SpecialistInput>(() =>
+    initialSpecialist ? specialistToForm(initialSpecialist) : emptySpecialistForm(),
+  )
 
   const openCreate = useCallback(() => {
     setEditing(null)
@@ -89,7 +96,11 @@ export function useSpecialistDialog({ defaultBranchId, specialists }: UseSpecial
       : specialists.create.mutateAsync(payload)
 
     try {
-      await request
+      const saved = await request
+      if (editing && saved) {
+        setEditing(saved)
+        setForm(specialistToForm(saved))
+      }
       setOpen(false)
     } catch {
       // Сообщение уже показала мутация — форму оставляем открытой с данными.
@@ -97,6 +108,7 @@ export function useSpecialistDialog({ defaultBranchId, specialists }: UseSpecial
   }
 
   return {
+    dirty: Boolean(editing && JSON.stringify(form) !== JSON.stringify(specialistToForm(editing))),
     open,
     editing,
     form,

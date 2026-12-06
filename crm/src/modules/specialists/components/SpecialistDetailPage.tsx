@@ -8,12 +8,10 @@ import { useServices } from '@/modules/services/hooks/useServices'
 
 import { ErrorState } from '@/ui/ErrorState'
 import { Loader } from '@/ui/Loader'
-import { useSpecialistDialog } from '../hooks/useSpecialistDialog'
 import { useSpecialistProfile } from '../hooks/useSpecialistProfile'
 import { useSpecialists } from '../hooks/useSpecialists'
 
 import { SpecialistAboutPanel } from './SpecialistAboutPanel'
-import { SpecialistDialog } from './SpecialistDialog'
 import { SpecialistPlanningPanel } from './SpecialistPlanningPanel'
 import { SpecialistProfileHeader } from './SpecialistProfileHeader'
 import { SpecialistProfileTabs } from './SpecialistProfileTabs'
@@ -23,6 +21,7 @@ import type { SpecialistProfileContentProps } from './SpecialistDetailPage.types
 export type { SpecialistProfileContentProps } from './SpecialistDetailPage.types'
 
 import './specialists-detail.css'
+import './specialist-profile-form.css'
 
 export function SpecialistDetailPage() {
   const { t } = useLocale()
@@ -71,19 +70,22 @@ function SpecialistProfileContent({
   onBack,
 }: SpecialistProfileContentProps) {
   const profile = useSpecialistProfile(specialist, services)
-  const dialog = useSpecialistDialog({ defaultBranchId: specialist.branch, specialists })
 
   return (
     <section className="specialist-profile-page">
-      <SpecialistProfileHeader
-        specialist={specialist}
-        onBack={onBack}
-        onEdit={() => dialog.openEdit(specialist)}
-      />
+      <SpecialistProfileHeader specialist={specialist} onBack={onBack} />
       <SpecialistProfileTabs value={profile.tab} onChange={profile.setTab} />
 
       <div className="specialist-tab-panel" role="tabpanel">
-        {profile.tab === 'about' ? <SpecialistAboutPanel specialist={specialist} /> : null}
+        {profile.tab === 'about' ? (
+          <SpecialistAboutPanel
+            key={specialist.id}
+            specialist={specialist}
+            branches={branches}
+            specialists={specialists}
+            onCancel={onBack}
+          />
+        ) : null}
         {profile.tab === 'schedule' ? (
           <SpecialistSchedulePanel
             schedule={profile.schedule}
@@ -114,8 +116,6 @@ function SpecialistProfileContent({
           />
         ) : null}
       </div>
-
-      <SpecialistDialog dialog={dialog} branches={branches} saving={specialists.saving} />
     </section>
   )
 }

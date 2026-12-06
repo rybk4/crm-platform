@@ -31,12 +31,13 @@ export function OrganizationSettings({ profile, cities, update }: OrganizationSe
         <h2>{t('settingsAdditionalInformation')}</h2>
         <TextField
           id="organization-description"
+          hideLabel
           name="description"
           label={t('settingsOrganizationDescription')}
           value={settings.form.description}
           onChange={(value) => settings.patch('description', value)}
           multiline
-          rows={5}
+          rows={3}
         />
       </section>
 

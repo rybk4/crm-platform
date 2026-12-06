@@ -39,20 +39,18 @@
 }
 .appointment-card__body strong {
   overflow: hidden;
-  font-size: 13px;
+  font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .appointment-card__body span {
   overflow: hidden;
   color: var(--app-muted);
-  font-size: 11px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.appointment-card[data-compact='true'] .appointment-card__body span {
-  display: none;
-}
+
 .appointment-card[data-tone='success'] {
   border-left-color: var(--app-success);
 }
@@ -126,7 +124,7 @@
 .journal-list__service span,
 .journal-list__price small {
   color: var(--app-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .journal-list__client,
 .journal-list__service,
@@ -138,7 +136,7 @@
 .journal-list__client strong,
 .journal-list__service strong {
   overflow: hidden;
-  font-size: 13px;
+  font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -223,4 +221,17 @@
   .appointment-card {
     transition: none;
   }
+}
+
+.appointment-card {
+  padding: 12px;
+}
+.appointment-card__body strong {
+  font-weight: 500;
+}
+.appointment-card[data-status='confirmed'] {
+  border-left-color: var(--app-primary);
+}
+.appointment-card[data-status='pending'] {
+  border-left-color: var(--app-warning);
 }

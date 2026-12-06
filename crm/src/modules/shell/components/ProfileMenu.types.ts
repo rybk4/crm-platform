@@ -4,6 +4,7 @@ import type { AuthUser } from '@/modules/auth/types'
 
 export interface ProfileMenuProps {
   collapsed: boolean
+  onNavigate?: () => void
   user: AuthUser
   onActiveBranchChange: (branchId: EntityId) => Promise<void>
   onLocaleChange: (locale: Locale) => Promise<void>

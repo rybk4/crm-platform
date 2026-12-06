@@ -26,7 +26,7 @@ export function JournalToolbar({
   return (
     <div className="journal-toolbar">
       <div className="journal-toolbar__main">
-        <div className="journal-toolbar__specialists">
+        <div className="journal-toolbar__specialists" data-all-label={t('specialistsAll')}>
           <SelectField
             id="journal-specialist"
             label={t('specialist')}
@@ -41,7 +41,7 @@ export function JournalToolbar({
         </div>
         <div className="journal-toolbar__navigation">
           <IconButton ariaLabel={t('journalPreviousDay')} onClick={() => onShift(-1)}>
-            <Icon name="chevron-left" />
+            <Icon name="arrow-left" />
           </IconButton>
           <time dateTime={date}>
             {range
@@ -53,7 +53,7 @@ export function JournalToolbar({
                 })}
           </time>
           <IconButton ariaLabel={t('journalNextDay')} onClick={() => onShift(1)}>
-            <Icon name="chevron-right" />
+            <Icon name="arrow-right" />
           </IconButton>
           <JournalCalendar
             date={date}

@@ -13,8 +13,9 @@
   margin: 0;
   color: var(--app-text);
   font-family: var(--app-display-font-family);
-  font-size: clamp(28px, 3.2vw, 38px);
-  letter-spacing: -0.035em;
+  font-size: 20px;
+  line-height: 22px;
+  letter-spacing: 0;
 }
 .overview-hero__copy p {
   max-width: 620px;

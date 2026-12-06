@@ -1,10 +1,14 @@
 export const clients = {
+  clientGenderMaleShort: 'Ер',
+  clientGenderFemaleShort: 'Әйел',
+  clientExtraFields: 'Бойы, салмағы және жеңілдік',
+  clientEditTitle: 'Клиентті өңдеу',
   clientsTitle: 'Клиенттер',
   clientsEmptyTitle: 'Клиенттер базасы бос',
   clientsEmptyDescription:
     'Алғашқы клиентті қосыңыз — келу тарихы мен сомалар автоматты түрде жиналады.',
   clientsSearch: 'Клиентті іздеу',
-  clientsSearchPlaceholder: 'Аты, телефоны немесе ескертпе',
+  clientsSearchPlaceholder: 'Клиентті іздеу',
   clientsPages: 'Клиенттер тізімінің беттері',
   clientsCount: 'Клиенттер: {count}',
   clientsCountOne: '1 клиент',
