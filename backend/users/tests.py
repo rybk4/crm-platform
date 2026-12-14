@@ -1,3 +1,4 @@
+from io import StringIO
 import uuid
 
 from django.contrib.auth import get_user_model
@@ -16,8 +17,8 @@ class UserTests(TestCase):
 
     @override_settings(DEBUG=True)
     def test_createdevadmin_is_idempotent(self):
-        call_command("createdevadmin", username="dev", password="dev", stdout=open("/dev/null", "w"))
-        call_command("createdevadmin", username="dev", password="other", stdout=open("/dev/null", "w"))
+        call_command("createdevadmin", username="dev", password="dev", stdout=StringIO())
+        call_command("createdevadmin", username="dev", password="other", stdout=StringIO())
 
         user = get_user_model().objects.get(username="dev")
         self.assertTrue(user.is_superuser)
@@ -25,6 +26,6 @@ class UserTests(TestCase):
 
     @override_settings(DEBUG=False)
     def test_createdevadmin_skips_without_debug(self):
-        call_command("createdevadmin", username="dev", stdout=open("/dev/null", "w"))
+        call_command("createdevadmin", username="dev", stdout=StringIO())
 
         self.assertFalse(get_user_model().objects.filter(username="dev").exists())

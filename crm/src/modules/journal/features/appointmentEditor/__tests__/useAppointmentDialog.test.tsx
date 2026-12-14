@@ -4,8 +4,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { LocaleProvider } from '@/lib/i18n/LocaleProvider'
 import type { Service } from '@/modules/services/types'
-import { useAppointmentDialog } from '../hooks/useAppointmentDialog'
-import type { Appointment } from '../types'
+import { useAppointmentDialog } from '../useAppointmentDialog'
+import type { Appointment } from '../../../types'
 
 vi.mock('@/lib/toast/notifications', () => ({
   notifications: { error: vi.fn(), info: vi.fn(), success: vi.fn() },
@@ -21,7 +21,7 @@ function makeJournal() {
   return {
     create: { mutateAsync: vi.fn().mockResolvedValue(undefined) },
     update: { mutateAsync: vi.fn().mockResolvedValue(undefined) },
-  } as unknown as Parameters<typeof useAppointmentDialog>[0]['journal']
+  }
 }
 
 const service: Service = {

@@ -1,11 +1,12 @@
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
-from .views import (
-    AnalyticsSummaryView, AppointmentViewSet, BillViewSet, CampaignViewSet,
-    ClientLoyaltyViewSet, ClientViewSet, DealViewSet, LoyaltyProgramViewSet,
-    PaymentMethodViewSet,
-)
+from .api.analytics import AnalyticsSummaryView
+from .api.appointments import AppointmentViewSet
+from .api.campaigns import CampaignViewSet
+from .api.clients import ClientViewSet
+from .api.finance import BillViewSet, DealViewSet, PaymentMethodViewSet
+from .api.loyalty import ClientLoyaltyViewSet, LoyaltyProgramViewSet
 
 
 router = DefaultRouter()

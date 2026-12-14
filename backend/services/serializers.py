@@ -1,7 +1,10 @@
 from rest_framework import serializers
 
+from core.api import execute_command
 from staff.models import Staff
-from .models import Service, ServiceCategory, StaffService
+
+from .commands import create_service, update_service
+from .models import Service, ServiceCategory
 
 
 class ServiceCategorySerializer(serializers.ModelSerializer):
@@ -65,22 +68,12 @@ class ServiceSerializer(serializers.ModelSerializer):
         return result
 
     def create(self, validated_data):
-        specialist = validated_data.pop("specialist")
-        category = validated_data.pop("category", None) or ServiceCategory.objects.first()
-        if category is None:
-            raise serializers.ValidationError({"name": "Справочник категорий услуг пуст."})
-        service = Service.objects.create(
-            organization=self.context["request"].user.organization,
-            category=category,
-            created_user=self.context["request"].user,
-            **validated_data,
+        return execute_command(
+            create_service, actor=self.context["request"].user, data=validated_data,
+            normalize_errors=False,
         )
-        StaffService.objects.create(staff=specialist, service=service)
-        return service
 
     def update(self, instance, validated_data):
-        specialist = validated_data.pop("specialist", None)
-        instance = super().update(instance, validated_data)
-        if specialist:
-            StaffService.objects.get_or_create(staff=specialist, service=instance)
-        return instance
+        return execute_command(
+            update_service, actor=self.context["request"].user, service=instance, data=validated_data,
+        )

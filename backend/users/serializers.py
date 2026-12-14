@@ -2,6 +2,7 @@ from rest_framework import serializers
 
 from organizations.models import Branch
 from .models import User
+from .services import update_profile
 
 
 class ActiveBranchSerializer(serializers.ModelSerializer):
@@ -55,9 +56,4 @@ class UserSerializer(serializers.ModelSerializer):
         return value
 
     def update(self, instance, validated_data):
-        name = self.initial_data.get("name")
-        if isinstance(name, str):
-            parts = name.strip().split(maxsplit=1)
-            instance.first_name = parts[0] if parts else ""
-            instance.last_name = parts[1] if len(parts) > 1 else ""
-        return super().update(instance, validated_data)
+        return update_profile(user=instance, data=validated_data, name=self.initial_data.get("name"))

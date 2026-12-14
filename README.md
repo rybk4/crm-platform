@@ -133,3 +133,5 @@ docker compose exec backend python manage.py seedjournal
 ## Правила разработки
 
 Соглашения по фронтенду обязательны и лежат в [crm/RULES.md](crm/RULES.md).
+
+[Архитектура Django-бэкенда](docs/2026-12-07-backend-architecture/README.md).

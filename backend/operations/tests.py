@@ -1,14 +1,16 @@
 from datetime import timedelta
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.utils import timezone
 from rest_framework.test import APIClient
 
 from organizations.models import Branch, Organization
 from services.models import Service, ServiceCategory, StaffService
 from staff.models import Staff
-from .models import Client
+from .models import Appointment, Client, Deal
+from .services.appointments import create_appointment
 
 
 class OperationsApiTests(TestCase):
@@ -137,3 +139,60 @@ class OperationsApiTests(TestCase):
         self.assertEqual(response.status_code, 201, response.data)
         self.assertEqual(response.data["status"], "queued")
         self.assertEqual(response.data["success_count"], 0)
+
+
+    def test_booking_overlap_rejects_second_write_without_orphan_deal(self):
+        starts_at = timezone.now() + timedelta(days=2)
+        booking = {
+            "specialist": str(self.staff.pk), "service": str(self.service.pk),
+            "client": str(self.client.pk), "starts_at": starts_at.isoformat(),
+        }
+        first = self.api.post("/api/appointments/", booking, format="json")
+        self.assertEqual(first.status_code, 201, first.data)
+        clash = self.api.post("/api/appointments/", booking, format="json")
+        self.assertEqual(clash.status_code, 400, clash.data)
+        self.assertIsInstance(clash.data["starts_at"], list)
+        self.assertEqual(len(clash.data["starts_at"]), 1)
+        self.assertEqual(Deal.objects.count(), 1)
+        booking["starts_at"] = (starts_at + timedelta(hours=1)).isoformat()
+        next_slot = self.api.post("/api/appointments/", booking, format="json")
+        self.assertEqual(next_slot.status_code, 201, next_slot.data)
+
+    def test_client_statistics_are_not_multiplied_by_service_and_date_filters(self):
+        starts_at = timezone.now() - timedelta(days=2)
+        for delta in (0, 2):
+            Appointment.objects.create(
+                organization=self.organization, branch=self.branch, specialist=self.staff,
+                service=self.service, client=self.client,
+                starts_at=starts_at + timedelta(hours=delta),
+                ends_at=starts_at + timedelta(hours=delta + 1), status=Appointment.Status.COMPLETED,
+                price=12000,
+            )
+        Appointment.objects.first().delete()
+        response = self.api.get("/api/clients/", {
+            "service": str(self.service.pk), "visit_date": starts_at.date().isoformat(),
+        })
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data[0]["visits_count"], 1)
+        self.assertEqual(float(response.data[0]["total_spent"]), 12000)
+        self.assertEqual(len(response.data[0]["recent_visits"]), 1)
+
+    @override_settings(CRM_CAMPAIGN_WEBHOOK_URL="https://example.invalid/webhook")
+    @patch("operations.services.campaigns.deliver_campaign", return_value=1)
+    def test_campaign_delivery_adapter_result_appears_in_api(self, delivery):
+        response = self.api.post("/api/campaigns/", {
+            "title": "Title", "message": "Message", "recipients": ["+77005554433"],
+        }, format="json")
+        self.assertEqual(response.status_code, 201, response.data)
+        self.assertEqual(response.data["status"], "sent")
+        self.assertEqual(response.data["success_count"], 1)
+        delivery.assert_called_once()
+
+    @patch("operations.services.appointments.Appointment.objects.create", side_effect=RuntimeError)
+    def test_booking_does_not_leave_deal_if_save_fails(self, _create):
+        with self.assertRaises(RuntimeError):
+            create_appointment(actor=self.user, data={
+                "specialist": self.staff, "service": self.service, "client": self.client,
+                "starts_at": timezone.now() + timedelta(days=1),
+            })
+        self.assertFalse(Deal.objects.exists())

@@ -2,9 +2,9 @@ import { useLocale } from '@/lib/i18n/LocaleContext'
 import { parseEntityId, sameEntityId } from '@/lib/api/entityId'
 import { SelectField } from '@/ui/SelectField'
 import { TextField } from '@/ui/TextField'
-import { appointmentStatuses } from '../types'
-import { statusMeta } from '../model'
-import type { AppointmentStatus } from '../types'
+import { appointmentStatuses } from '../../../types'
+import { statusMeta } from '../../../model'
+import type { AppointmentStatus } from '../../../types'
 import type { AppointmentFieldsProps } from './AppointmentFields.types'
 
 export function AppointmentFields({

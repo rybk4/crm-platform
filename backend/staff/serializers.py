@@ -1,11 +1,10 @@
-from datetime import timedelta
-
-from django.db import transaction
-from django.utils import timezone
 from rest_framework import serializers
 
-from work_schedule.models import DailySchedule, DailyWorkingInterval
+from core.api import execute_command
+from work_schedule.selectors import weekly_schedule
+
 from .models import Staff, StaffCertificate
+from .services import create_staff, update_staff
 
 
 def media_url(request, field):
@@ -69,34 +68,9 @@ class StaffSerializer(serializers.ModelSerializer):
     def to_representation(self, instance):
         result = super().to_representation(instance)
         result["photo_url"] = instance.photo_url or media_url(self.context.get("request"), instance.photo)
-        result["schedule"] = self.schedule_representation(instance)
+        result["schedule"] = weekly_schedule(instance)
         return result
 
-    def schedule_representation(self, instance):
-        today = timezone.localdate()
-        end = today + timedelta(days=13)
-        days = {
-            item.date.weekday(): item
-            for item in instance.daily_schedules.filter(date__range=(today, end)).prefetch_related(
-                "working_intervals"
-            )
-        }
-        result = []
-        for weekday in range(7):
-            day = days.get(weekday)
-            intervals = list(day.working_intervals.all()) if day else []
-            result.append(
-                {
-                    "id": str(day.pk) if day else None,
-                    "weekday": weekday,
-                    "is_day_off": not day.is_working if day else weekday >= 5,
-                    "start_time": intervals[0].start_time.strftime("%H:%M") if intervals else None,
-                    "end_time": intervals[-1].end_time.strftime("%H:%M") if intervals else None,
-                    "break_start": intervals[0].end_time.strftime("%H:%M") if len(intervals) > 1 else None,
-                    "break_end": intervals[1].start_time.strftime("%H:%M") if len(intervals) > 1 else None,
-                }
-            )
-        return result
 
     def validate_branch(self, value):
         organization = self.context["request"].user.organization
@@ -111,66 +85,10 @@ class StaffSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError({"vacation_end": "Окончание отпуска раньше начала."})
         return attrs
 
-    def sync_certificates(self, instance, certificates):
-        instance.certificates.all().delete()
-        request = self.context["request"]
-        StaffCertificate.objects.bulk_create(
-            [StaffCertificate(staff=instance, created_user=request.user, **item) for item in certificates]
-        )
-
-    def sync_schedule(self, instance, schedule):
-        if not schedule:
-            return
-        by_weekday = {item["weekday"]: item for item in schedule}
-        today = timezone.localdate()
-        for offset in range(56):
-            date = today + timedelta(days=offset)
-            weekday = date.weekday()
-            if weekday not in by_weekday:
-                continue
-            config = by_weekday[weekday]
-            day, _ = DailySchedule.objects.update_or_create(
-                staff=instance,
-                date=date,
-                defaults={"is_working": not config["is_day_off"]},
-            )
-            day.working_intervals.all().delete()
-            if config["is_day_off"]:
-                continue
-            intervals = []
-            start = config.get("start_time")
-            end = config.get("end_time")
-            break_start = config.get("break_start")
-            break_end = config.get("break_end")
-            if break_start and break_end:
-                intervals = [(start, break_start), (break_end, end)]
-            else:
-                intervals = [(start, end)]
-            DailySchedule.validate_intervals(intervals)
-            DailyWorkingInterval.objects.bulk_create(
-                [DailyWorkingInterval(daily_schedule=day, start_time=item[0], end_time=item[1]) for item in intervals]
-            )
-
-    @transaction.atomic
     def create(self, validated_data):
-        schedule = validated_data.pop("schedule", [])
-        certificates = validated_data.pop("certificates", [])
-        instance = Staff.objects.create(
-            organization=self.context["request"].user.organization,
-            created_user=self.context["request"].user,
-            **validated_data,
-        )
-        self.sync_schedule(instance, schedule)
-        self.sync_certificates(instance, certificates)
-        return instance
+        return execute_command(create_staff, actor=self.context["request"].user, data=validated_data)
 
-    @transaction.atomic
     def update(self, instance, validated_data):
-        schedule = validated_data.pop("schedule", None)
-        certificates = validated_data.pop("certificates", None)
-        instance = super().update(instance, validated_data)
-        if schedule is not None:
-            self.sync_schedule(instance, schedule)
-        if certificates is not None:
-            self.sync_certificates(instance, certificates)
-        return instance
+        return execute_command(
+            update_staff, actor=self.context["request"].user, staff=instance, data=validated_data,
+        )

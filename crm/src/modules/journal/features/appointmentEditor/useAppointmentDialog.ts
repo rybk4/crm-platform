@@ -12,17 +12,22 @@ import {
   hasOverlap,
   isAppointmentFormValid,
   splitStartsAt,
-} from '../model'
-import type { Appointment, AppointmentInput } from '../types'
-import type { useAppointments } from './useAppointments'
+} from './model'
+import type { Appointment, AppointmentInput, DealPaymentInput } from '../../types'
 
 interface UseAppointmentDialogOptions {
   appointments: readonly Appointment[]
   services: readonly Service[]
   defaultDay: string
   defaultSpecialistId: EntityId
-  journal: Pick<ReturnType<typeof useAppointments>, 'create' | 'update'> &
-    Partial<Pick<ReturnType<typeof useAppointments>, 'closeDeal'>>
+  journal: {
+    create: { mutateAsync: (input: AppointmentInput) => Promise<unknown> }
+    update: { mutateAsync: (input: { id: EntityId; input: AppointmentInput }) => Promise<unknown> }
+    closeDeal?: {
+      mutateAsync: (input: { id: EntityId; input: DealPaymentInput }) => Promise<unknown>
+      isPending: boolean
+    }
+  }
 }
 
 const DEFAULT_TIME = '10:00'

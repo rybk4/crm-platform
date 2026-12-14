@@ -9,7 +9,7 @@ import { DashboardPage } from '@/modules/dashboard/components/DashboardPage'
 
 import { ClientDetailPage } from '@/modules/clients/components/ClientDetailPage'
 import { ClientsPage } from '@/modules/clients/components/ClientsPage'
-import { JournalPage } from '@/modules/journal/components/JournalPage'
+import { JournalPage } from '@/modules/journal'
 import { ServicesPage } from '@/modules/services/components/ServicesPage'
 import { SettingsPage } from '@/modules/settings/components/SettingsPage'
 import { SpecialistDetailPage } from '@/modules/specialists/components/SpecialistDetailPage'

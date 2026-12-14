@@ -1,12 +1,9 @@
-import base64
-import binascii
-import uuid
-
-from django.core.files.base import ContentFile
-from django.db import transaction
 from rest_framework import serializers
 
+from core.api import execute_command
+
 from .models import Branch, City, Organization, OrganizationPhoto
+from .services import update_profile
 
 
 def absolute_media_url(request, field):
@@ -14,17 +11,6 @@ def absolute_media_url(request, field):
         return None
     url = field.url
     return request.build_absolute_uri(url) if request else url
-
-
-def data_url_file(value, prefix):
-    if not isinstance(value, str) or not value.startswith("data:image/"):
-        return None
-    try:
-        header, encoded = value.split(",", 1)
-        extension = header.split("/")[1].split(";")[0].replace("jpeg", "jpg")
-        return ContentFile(base64.b64decode(encoded), name=f"{prefix}-{uuid.uuid4()}.{extension}")
-    except (ValueError, binascii.Error) as error:
-        raise serializers.ValidationError("Некорректное изображение.") from error
 
 
 class CitySerializer(serializers.ModelSerializer):
@@ -77,28 +63,8 @@ class OrganizationProfileSerializer(serializers.ModelSerializer):
     def get_avatar_url(self, instance):
         return absolute_media_url(self.context.get("request"), instance.avatar)
 
-    @transaction.atomic
     def update(self, instance, validated_data):
-        photo_urls = validated_data.pop("photo_urls", None)
-        avatar_file = data_url_file(self.initial_data.get("avatar_url"), "avatar")
-        if avatar_file:
-            instance.avatar = avatar_file
-        instance = super().update(instance, validated_data)
-        if photo_urls is not None:
-            retained_ids = []
-            for position, value in enumerate(photo_urls):
-                filename = value.rsplit("/", 1)[-1]
-                existing = instance.photos.filter(image__endswith=filename).first()
-                if existing:
-                    existing.position = position
-                    existing.save(update_fields=["position", "update_date"])
-                    retained_ids.append(existing.pk)
-                    continue
-                image = data_url_file(value, "organization")
-                if image:
-                    photo = OrganizationPhoto.objects.create(
-                        organization=instance, image=image, position=position
-                    )
-                    retained_ids.append(photo.pk)
-            instance.photos.exclude(pk__in=retained_ids).delete()
-        return instance
+        return execute_command(
+            update_profile, organization=instance, data=validated_data, normalize_errors=False,
+            avatar_url=self.initial_data.get("avatar_url"),
+        )
